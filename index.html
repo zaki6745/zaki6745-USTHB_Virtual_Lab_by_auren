@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USTHB Virtual Lab — VOM</title><meta name="claude:search" content="Laboratoire virtuel USTHB pour les TP1 et TP2 Vibrations et Ondes : simulations masse-ressort-amortisseur, résonance, analogie RLC, et éditeur de montage interactif façon Simulink et Simscape pour s’entraîner sans MATLAB.">
+<style>
+:root{--bg:#120f1f;--panel:#1d1833;--panel2:#17132b;--line:#3a3360;--text:#f3eeff;--muted:#b3a9d6;--cyan:#ffb347;--blue:#c4a1ff;--orange:#fb923c;--pink:#fda4af;--green:#86efac}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(850px 420px at 78% -5%,#3a2670,transparent 65%),var(--bg);color:var(--text);font:15px/1.55 system-ui,Arial}header,main,footer{max-width:1250px;margin:auto;padding:18px}header{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#120f1f;font-weight:950;font-size:22px}h1{margin:0;font-size:22px}.muted,.sub{color:var(--muted)}.sub{font-size:12px}.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:15px;padding:12px 0 23px}.hero h2{font-size:clamp(28px,4vw,43px);line-height:1.12;margin:0}.hero em{font-style:normal;color:var(--cyan)}.equation{font:700 19px ui-monospace,monospace;color:var(--cyan)}.panel,.hero aside{background:linear-gradient(145deg,var(--panel),#17132b);border:1px solid var(--line);border-radius:15px;padding:17px}.nav,.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 15px}.nav button,.tabs button{border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 12px;border-radius:9px;cursor:pointer;font-weight:750}.nav button.active,.tabs button.active{background:#3b2a63;border-color:#6a55a8;color:var(--cyan)}.page,.subpage{display:none}.page.active,.subpage.active{display:block}.grid{display:grid;grid-template-columns:300px 1fr;gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel h3{font-size:16px;margin:0 0 12px}.field{margin:11px 0}.field label{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#e6e0fa}.field output{color:var(--cyan)}input[type=range]{width:100%;accent-color:var(--cyan)}input[type=number],select{width:100%;background:#130f24;color:var(--text);border:1px solid #4b3f7a;border-radius:8px;padding:9px}.btn{border:0;border-radius:9px;background:var(--cyan);color:#1a1000;padding:10px 14px;font-weight:850;cursor:pointer}.secondary{background:#3a2f63;color:var(--text);border:1px solid #5b4d94}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}.metric{background:#130f24;border:1px solid #3a3360;border-radius:10px;padding:9px}.metric span{display:block;color:var(--muted);font-size:11px}.metric b{font-size:16px}.charts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chart{background:#130f24;border:1px solid #3a3360;border-radius:10px;padding:8px;min-width:0}.chart h4{margin:0 0 5px;font-size:13px}.chart canvas{width:100%;height:205px;display:block}.wide{grid-column:1/-1}.hint{margin-top:11px;padding:10px 12px;background:#2a2140;border-left:3px solid var(--cyan);border-radius:7px;font-size:13px;color:#e6e0fa}.warn{border-left-color:var(--orange);background:#3a2330}.steps{counter-reset:s;display:grid;gap:8px}.step{counter-increment:s;display:grid;grid-template-columns:29px 1fr;gap:9px;background:#130f24;border:1px solid #3a3360;border-radius:9px;padding:10px}.step:before{content:counter(s);background:#4a3515;color:var(--cyan);border-radius:7px;display:grid;place-items:center;font-weight:900}.step p{margin:3px 0 0;color:var(--muted);font-size:13px}.code{white-space:pre-wrap;background:#130f24;border:1px solid #3a3360;padding:12px;border-radius:9px;color:#ffe2b8;font:13px/1.65 ui-monospace,monospace;overflow:auto}.blocks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.block{background:#130f24;border:1px solid #4b3f7a;border-radius:8px;padding:9px}.block b{display:block;color:var(--cyan);font-size:13px}.block small{color:var(--muted)}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted)}.tag{display:inline-block;border:1px solid #5b4d94;border-radius:99px;padding:3px 8px;color:var(--cyan);font-size:11px}.formula{font:16px ui-monospace,monospace;color:var(--cyan)}.verify{margin-top:12px;border:1px solid var(--line);border-radius:11px;padding:13px;background:#161230}.verify h4{margin:0 0 8px}.verify ul{margin:8px 0 0;padding-left:20px}.verify li{margin:5px 0}.ok{color:var(--green)}.bad{color:#fda4af}.check{color:var(--orange)}.verify-summary{font-weight:850;margin:4px 0}.verify small{color:var(--muted)}
+.montage{margin:0 0 15px}.montage-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.montage-svg{width:100%;height:auto;display:block;background:#130f24;border:1px solid #3a3360;border-radius:12px;margin:12px 0}.montage-svg text{font-family:system-ui,Arial;fill:#f3eeff;font-size:14px}.montage-svg .wire{stroke:#cfc5f0;stroke-width:2.2;fill:none;marker-end:url(#arrow)}.montage-svg .block-shape{fill:#241c3f;stroke:#a79bd8;stroke-width:2}.montage-svg .sum-shape{fill:#241c3f;stroke:#a79bd8;stroke-width:2}.montage-svg .node{opacity:.72;transition:opacity .2s,filter .2s}.montage-svg .node.focus{opacity:1;filter:drop-shadow(0 0 7px #ffb347)}.montage-svg .node.focus .block-shape,.montage-svg .node.focus .sum-shape{stroke:#ffb347;stroke-width:3}.montage-controls{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}.montage-controls button{background:#241c3f;border:1px solid #5b4d94;color:#ece6ff;border-radius:8px;padding:8px 11px;cursor:pointer}.montage-controls button.active{background:#4a3515;border-color:#ffb347;color:#ffb347}.montage-explain{background:#2a2140;border-left:3px solid var(--cyan);padding:11px 13px;border-radius:8px;min-height:68px}.montage-explain b{color:var(--cyan)}.montage-explain p{margin:4px 0 0;color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--line);color:#9d93c7;font-size:12px;margin-top:20px}
+@media(max-width:850px){.hero,.grid,.two{grid-template-columns:1fr}.charts{grid-template-columns:1fr}.wide{grid-column:auto}}@media(max-width:480px){.metrics{grid-template-columns:1fr 1fr}.blocks{grid-template-columns:1fr}header,main,footer{padding:13px}}
+
+:root{--fg:#f3eeff;--bd:#3a3360;--mut:#b3a9d6;--card:#1d1833;--ac:#ffb347;--ac2:#ffb347;--box:#2a2140}
+#mont .mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}
+#mont label{display:block;font-size:12px;color:var(--muted)}
+#mont input,#mont select{width:100%;background:#130f24;color:var(--text);border:1px solid #4b3f7a;border-radius:8px;padding:8px}
+#mont .p{background:#2a2140;color:var(--text);border:1px solid #4b3f7a;border-radius:8px;padding:6px 10px;margin:2px;cursor:pointer}
+#mont .hint ul{margin:6px 0 0;padding-left:18px}
+#vs{width:100%;aspect-ratio:900/440;background:linear-gradient(#2a2348 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,#2a2348 1px,transparent 1px) 0 0/30px 30px,#130f24;border:1px solid var(--line);border-radius:10px;touch-action:none;user-select:none;margin-top:8px}
+#vs text{fill:#f3eeff;font:12px system-ui}
+.wire{fill:none;stroke:#b3a9d6;stroke-width:2.2;cursor:pointer}.wire.sel{stroke:#ffb347;stroke-width:3.6}
+.pt{fill:#130f24;stroke:#f3eeff;stroke-width:1.6;cursor:crosshair}.pt.on{fill:#ffb347}
+
+/* AUREN Agency visual refinement — warm neutrals, restrained terracotta and sage */
+:root{--bg:#f3f1eb;--panel:#fffefa;--panel2:#f8f6f0;--line:#dedbd2;--text:#252b2a;--muted:#68716d;--cyan:#a4513f;--blue:#657c72;--orange:#b87945;--pink:#b66b64;--green:#47765f;--fg:#252b2a;--bd:#dedbd2;--mut:#68716d;--card:#fffefa;--ac:#a4513f;--ac2:#657c72;--box:#f1eee6}
+body{background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.62}
+header{padding-top:22px;padding-bottom:16px}.logo{background:#252b2a;color:#f8f6f0;border:1px solid #414946}.agency-credit{font-size:11px;color:var(--muted);letter-spacing:.02em;margin-top:2px}.agency-credit a,.footer-credit a{color:inherit;text-decoration:none;transition:color .2s ease}.agency-credit a:hover,.footer-credit a:hover{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}.agency-credit strong,.footer-credit strong{color:var(--text);font-weight:750}
+.hero{padding-top:12px}.hero aside,.panel{background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 24px rgba(35,40,37,.045);border-radius:14px}.hero aside{background:#e9eee8}.hero h2{letter-spacing:-.035em}.equation,.formula{color:var(--cyan)}
+.nav button,.tabs button{color:var(--muted);border:1px solid transparent}.nav button.active,.tabs button.active{background:#e9eee8;border-color:#c9d5ca;color:#344a40}.nav button:hover,.tabs button:hover{background:#f0eee7;color:var(--text)}
+.field label{color:#414b46}.field output{color:var(--cyan)}input[type=range]{accent-color:var(--cyan)}input[type=number],select,#mont input,#mont select{background:#fffefa;color:var(--text);border:1px solid #d4d1c8}
+.btn{background:#a4513f;color:#fffefa}.btn:hover{background:#8e4435}.secondary{background:#e9eee8;color:#35473f;border:1px solid #cbd6ce}.secondary:hover{background:#dfe8e0}
+.metric,.chart,.code,.step,.block,.verify{background:#faf9f5;border-color:var(--line);color:var(--text)}.metric span,.muted,.sub{color:var(--muted)}.metric b{color:#29332e}.charts{gap:12px}.hint{background:#edf1eb;border-left-color:#657c72;color:#394840}.hint.warn{background:#f6eee7;border-left-color:#b87945;color:#684c38}.steps{gap:10px}.step:before{background:#e9eee8;color:#435b4d}.step p{color:var(--muted)}.code{color:#48584f;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.formula{font-family:Georgia,serif;font-weight:600}.panel h3{font-size:17px;letter-spacing:-.01em}.tag{border-color:#cbd6ce;color:#536b60;background:#f4f6f1}.block{border-color:#d9d6ce}.agency-credit{line-height:1.35}
+.montage-svg{background:#faf9f5;border-color:var(--line)}.montage-svg text{fill:#29332e}.montage-svg .wire{stroke:#718078}.montage-svg .block-shape,.montage-svg .sum-shape{fill:#eef1eb;stroke:#82948a}.montage-svg .node.focus .block-shape,.montage-svg .node.focus .sum-shape{stroke:#a4513f}.montage-explain{background:#edf1eb;border-left-color:#657c72}.montage-explain b{color:#405b4d}.montage-explain p{color:#59645e}.montage-controls button{background:#faf9f5;border-color:#d4d1c8;color:#414b46}.montage-controls button.active{background:#f5e9e5;border-color:#d9b8ad;color:#8e4435}
+#vs{background:linear-gradient(#e7e4dc 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,#e7e4dc 1px,transparent 1px) 0 0/30px 30px,#fffefa;border-color:var(--line)}#vs text{fill:#29332e}.wire{stroke:#718078}.wire.sel{stroke:#a4513f}.pt{fill:#fffefa;stroke:#657c72}.pt.on{fill:#a4513f}
+footer{color:var(--muted);border-top-color:var(--line);padding-top:16px;padding-bottom:24px}.footer-credit{margin-top:3px;font-size:11px}.rlc-guide p{max-width:900px}.rlc-guide .formula{font-size:18px}.interactive-intro>p{max-width:850px}
+@media(max-width:850px){header{align-items:flex-start}.hero{gap:12px}.panel{padding:15px}}@media(max-width:480px){header,main,footer{padding:12px}.hero h2{font-size:31px}.nav button,.tabs button{padding:8px 9px;font-size:12px}}
+
+
+/* Editorial redesign: deliberately restrained, like a university lab notebook */
+:root{
+ --bg:#f4f2ec; --panel:#fffefa; --panel2:#eeece4; --line:#d7d4ca;
+ --text:#202b31; --muted:#667178; --cyan:#9a4938; --blue:#526b63;
+ --orange:#a66b3f; --pink:#a65d58; --green:#47735b;
+ --fg:#202b31; --bd:#d7d4ca; --mut:#667178; --card:#fffefa;
+ --ac:#9a4938; --ac2:#526b63; --box:#eeece4;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.58}
+header,main,footer{max-width:1160px}
+header{padding-top:25px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.logo{width:39px;height:39px;border-radius:4px;background:#26353a;color:#f7f4ec;font-family:Georgia,serif;font-size:23px}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:21px;font-weight:600;letter-spacing:-.02em}
+h2,h3,h4,.hero h2{font-family:Georgia,'Times New Roman',serif;font-weight:600;letter-spacing:-.025em}
+.hero{padding:35px 0 28px;gap:34px;align-items:center}
+.hero h2{font-size:clamp(32px,4vw,48px);line-height:1.08;color:#202b31}
+.hero em{color:#9a4938}
+.hero aside{background:#e9ede8;border:0;border-left:3px solid #526b63;border-radius:0;box-shadow:none;padding:20px 22px}
+.panel{border-radius:5px;box-shadow:none;background:var(--panel);border-color:var(--line);padding:19px}
+.nav{gap:0;border-bottom:1px solid var(--line);margin-bottom:22px}
+.nav button,.tabs button{border-radius:0;padding:11px 15px;font-weight:600}
+.nav button.active,.tabs button.active{background:transparent;border:0;border-bottom:3px solid #9a4938;color:#27363b}
+.nav button:hover,.tabs button:hover{background:#ebe9e1}
+.tabs{gap:3px;border-bottom:1px solid var(--line);padding-bottom:0}
+.page,.subpage{animation:none}
+.grid{grid-template-columns:285px minmax(0,1fr);gap:17px}
+.two{gap:17px}
+.btn{border-radius:4px;background:#934736;font-weight:700;letter-spacing:.01em}
+.secondary{border-radius:4px;background:#e8ece7;color:#344a43;border:1px solid #cbd3cb}
+input[type=number],select,#mont input,#mont select{border-radius:3px}
+input[type=range]{accent-color:#934736}
+.metric,.chart,.code,.step,.block,.verify{border-radius:4px;box-shadow:none}
+.metric{padding:11px 12px;border-top:2px solid #526b63}
+.chart{padding:12px}
+.chart h4{font-family:Arial,Helvetica,sans-serif;font-weight:700;color:#344149}
+.hint{border-radius:2px;background:#e9ede8;color:#35463f;padding:12px 14px}
+.hint.warn{background:#f2e9df;color:#634b39}
+.step{border-radius:3px;padding:12px}
+.step:before{border-radius:2px;background:#e7ebe5;color:#405b4e}
+.tag{border-radius:3px;letter-spacing:.025em;text-transform:uppercase;font-size:10px}
+.montage-svg{border-radius:4px;background:#fbfaf6}.wire-hit{fill:none;stroke:transparent;stroke-width:18;cursor:pointer;pointer-events:stroke}
+.montage-controls button{border-radius:3px}
+.montage-explain{border-radius:2px}
+#vs{border-radius:3px;background-color:#fbfaf6}
+footer{margin-top:32px;padding-top:19px;padding-bottom:28px}
+.agency-credit,.footer-credit{letter-spacing:.015em}
+/* Keep controls and diagrams readable on smaller screens */
+@media(max-width:850px){.hero{padding:25px 0 20px;gap:15px}.grid{grid-template-columns:1fr}.panel{padding:15px}}
+@media(max-width:480px){.hero h2{font-size:32px}.nav{overflow-x:auto;flex-wrap:nowrap}.nav button{white-space:nowrap}.tabs{overflow-x:auto;flex-wrap:nowrap}.tabs button{white-space:nowrap;font-size:12px}}
+
+
+/* Clear block labels and MATLAB library paths in the interactive builder */
+#mont .p{display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:180px;max-width:100%;padding:9px 11px;background:#fbfaf6;border:1px solid var(--line);border-left-width:4px!important;border-radius:3px;text-align:left;white-space:normal;vertical-align:top}
+#mont .p strong{font-size:13px;line-height:1.25;color:#29332e}
+#mont .p small{font-size:10px;line-height:1.35;color:#68736c;font-weight:400}
+#mont .lib-caption{font-size:12px;color:var(--muted);margin:8px 0}
+
+#vtools{align-items:center}#vtools button{font-weight:650;border-radius:4px;padding:8px 12px}#vtools #vwire.active{background:#e8eee8;border-color:#718678;color:#344b3d}.sum-node{cursor:grab}.sum-node rect{filter:none}.sum-node text{font-family:Georgia,serif}.montage-controls button:focus-visible{outline:2px solid #a4513f;outline-offset:2px}
+
+/* Quiet academic palette: paper, graphite, muted olive and rust */
+:root{--bg:#f2f1eb;--panel:#fbfaf6;--text:#292e2a;--muted:#73776f;--line:#d8d7ce;--cyan:#657b68;--blue:#657b68;--green:#657b68;--orange:#a4513f;--ac2:#a4513f}
+body{background:#f2f1eb!important;color:#292e2a!important;font-family:Arial,Helvetica,sans-serif!important}
+.panel,.hero aside{background:#fbfaf6!important;border:1px solid #d8d7ce!important;box-shadow:none!important}
+.logo{background:#657b68!important;color:#fff!important;border-radius:4px!important}
+.hero em,.equation,.block b,.formula{color:#657b68!important}
+.nav button.active,.tabs button.active{background:#e8ece6!important;border-color:#b9c5b8!important;color:#405844!important}
+.btn{background:#657b68!important;color:#fff!important;border-radius:4px!important}.secondary{background:#eeeee8!important;color:#424b43!important;border:1px solid #d2d3ca!important}
+.metric,.chart,.code,.verify,.step,.block{background:#f7f6f0!important;border-color:#deddd4!important}
+.montage-svg{background:#fffefa!important;border-color:#d5d4cb!important}
+#vs{background:linear-gradient(#e9e8e0 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#e9e8e0 1px,transparent 1px) 0 0/28px 28px,#fffefa!important}
+.montage-svg .wire,.wire{stroke:#68776d!important}.wire.sel{stroke:#a4513f!important}
+.montage-controls button{background:#fbfaf6!important;border:1px solid #d3d3ca!important;color:#424b43!important;border-radius:4px!important}
+.montage-controls button.active{background:#f3e9e5!important;border-color:#c99b8e!important;color:#8e4436!important}
+.montage-explain{background:#eef0e9!important;border-left-color:#657b68!important;border-radius:3px!important}
+#vtools button{border-radius:3px!important}
+
+
+/* Simulink-like interactive editor */
+#vtools{position:sticky;top:0;z-index:3;background:#f2f1eb;padding:7px 0}
+#vs{display:block;width:100%;height:clamp(360px,58vw,650px);max-height:680px;overflow:hidden;background-color:#fffefa;
+ background-image:linear-gradient(#e9e8e0 1px,transparent 1px),linear-gradient(90deg,#e9e8e0 1px,transparent 1px);
+ background-size:20px 20px;border:1px solid #cfd2ca;border-radius:3px;box-shadow:inset 0 1px 2px #202b3108;cursor:crosshair}
+#vs .wire{fill:none;stroke:#526b63;stroke-width:2.1;stroke-linecap:square;stroke-linejoin:round;marker-end:none;pointer-events:none}
+#vs .wire.sel{stroke:#a4513f;stroke-width:3.1}
+#vs .wire-hit{fill:none;stroke:transparent;stroke-width:20;pointer-events:stroke;cursor:pointer}
+#vs .wire-preview{fill:none;stroke:#a4513f;stroke-width:2;stroke-dasharray:6 4;pointer-events:none}
+#vs .pt{fill:#fffefa;stroke:#526b63;stroke-width:1.8;r:5;cursor:crosshair}
+#vs .pt.on{fill:#a4513f;stroke:#a4513f}
+#vs .pt.valid-target{fill:#e5eee6;stroke:#47735b;stroke-width:2.5}
+#vs .block-body{fill:#fffefa;stroke:#58645e;stroke-width:1.5}
+#vs .block-body.selected{stroke:#a4513f;stroke-width:2.6}
+#vs .block-label{font:11px Arial,sans-serif;fill:#303a35}
+#vs .block-symbol{font:18px Georgia,serif;font-weight:600;fill:#29332e}
+#vs .port-sign{font:12px Arial,sans-serif;font-weight:700;fill:#934736}
+#vs .pt-hit{fill:transparent;stroke:transparent;pointer-events:all;cursor:crosshair}
+#vs .pt{fill:#fffefa;stroke:#40564a;stroke-width:1.8;cursor:crosshair}
+#vs .pt.valid-target{fill:#e3eee5;stroke:#47765f;stroke-width:2.2}
+#vs .port-sign{font-size:14px}
+#vs .port{fill:#fffefa;stroke:#40564a;stroke-width:1.7}
+#vs .port:hover{fill:#dfe8e0}
+#vs [data-b]{cursor:grab}
+#vs [data-b]:active{cursor:grabbing}
+#vlib .p{cursor:grab;touch-action:pan-y}
+#vlib .p:active{cursor:grabbing}
+#vlib .p[draggable=true]{user-select:none}
+#vpar input{min-width:0}
+@media(max-width:600px){#vs{height:430px}#vtools{position:static}}
+
+
+/* Canvas-first controls and a zoom-aware, scrollable work surface */
+#mont .canvas-viewport{width:100%;min-height:440px;max-height:min(78vh,900px);overflow:auto;background-color:#fffefa;background-image:radial-gradient(#d9ddd5 0.8px,transparent 0.8px);background-size:18px 18px;border:1px solid #d5d4cb;}
+#mont #vs{display:block;width:900px;height:440px;max-width:none;flex:none;margin:0;border:0;border-radius:0;background:transparent;}
+#mont .canvas-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:12px 0 4px;padding:11px;background:#f5f4ee;border:1px solid #e1e0d7;}
+#mont .canvas-actions button{min-height:40px}
+#mont .canvas-actions #vdel:disabled{opacity:.42;cursor:not-allowed}
+#mont .editor-topbar{align-items:center}
+/* Fixed Simulink-style viewport: zoom changes the camera, not the workspace element size. */
+#mont .canvas-viewport{height:clamp(440px,68vh,760px);min-height:440px;max-height:760px;overflow:hidden;position:relative;touch-action:none;}
+#mont #vs{display:block;width:100%;height:100%;max-width:none;margin:0;border:0;border-radius:0;background:transparent;}
+/* Organized editor layout, clear selection and validation feedback */
+#mont .interactive-intro{padding:20px!important}
+#mont .editor-topbar{display:flex;align-items:end;justify-content:space-between;gap:14px;padding:12px;background:#f5f4ee;border:1px solid var(--line);margin:12px 0}
+#mont .model-picker{min-width:250px;flex:1;max-width:460px}#mont .model-picker select{width:100%;margin-top:5px}
+#mont .editor-actions{display:flex;gap:8px;flex-wrap:wrap}#mont #vdel:disabled{opacity:.45;cursor:not-allowed}
+#mont .editor-tip{margin:10px 0 14px}
+#mont .editor-layout{display:grid;grid-template-columns:minmax(220px,285px) minmax(0,1fr);gap:14px;align-items:start}
+#mont .editor-library,#mont .editor-work,#mont .validation-panel{background:#fbfaf6;border:1px solid var(--line);padding:13px;min-width:0}
+#mont .editor-section-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #e3e2d9}
+#mont .editor-section-head h4{margin:0;font-size:14px;color:#303a33}#mont .editor-section-head span{font-size:11px;color:#7b8179}
+#mont #vlib{display:grid;grid-template-columns:1fr;gap:7px;margin-top:0!important;max-height:720px;overflow:auto;padding-right:3px}
+#mont #vlib .lib-caption{grid-column:1/-1;margin:0 0 4px;font-size:11px;line-height:1.45}
+#mont #vlib .p{width:100%;min-width:0;box-sizing:border-box;cursor:grab}
+#mont #vlib .p:active{cursor:grabbing}
+#mont .editor-work{min-width:0}#mont .canvas-head{margin-bottom:8px}#mont #vselection{font-weight:600;color:#8e493b}
+#mont .canvas-hint{white-space:nowrap}#mont .editor-help{font-size:11px;line-height:1.5;margin:2px 0 9px}
+#mont #vtools{position:static;display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px;padding:0;background:transparent}
+#mont #vtools button{padding:7px 10px;font-size:12px}
+#mont #vs{height:clamp(360px,48vw,610px);max-height:640px}
+#mont .parameter-panel{margin-top:12px;padding:11px;background:#f5f4ee;border:1px solid #e1e0d7}
+#mont #vpar{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:0!important}
+#mont #vpar input{width:100%;box-sizing:border-box;margin-top:4px}
+#mont .validation-panel{margin-top:14px}#mont #vmsg{min-height:42px;margin:0;line-height:1.55}
+#mont #vmsg:has(ul){background:#f7eee9;border-left:4px solid #a4513f!important;color:#653f35}
+#mont #vmsg:has(b:first-child){background:#edf2ec;border-left:4px solid #657b68!important;color:#344b3d}
+#mont #vmsg ul{margin:7px 0 2px;padding-left:22px}#mont #vmsg li{margin:3px 0}
+#mont .editor-legend{font-size:11px;line-height:1.6;margin-top:12px}
+@media(max-width:900px){#mont .editor-layout{grid-template-columns:1fr}#mont #vlib{grid-template-columns:repeat(2,minmax(0,1fr));max-height:360px}#mont #vlib .lib-caption{grid-column:1/-1}}
+@media(max-width:560px){#mont .canvas-viewport{min-height:340px;max-height:70vh}#mont .canvas-actions button{flex:1}#mont .editor-topbar{align-items:stretch;flex-direction:column}#mont .model-picker{max-width:none}#mont .editor-actions button{flex:1}#mont #vlib{grid-template-columns:1fr}#mont .canvas-hint{display:none}#mont .editor-library,#mont .editor-work,#mont .validation-panel{padding:10px}#mont #vs{height:390px}}
+
+/* Final zoom viewport rules (desktop + mobile): the viewport stays fixed; only the camera scale changes. */
+#mont .canvas-viewport{height:clamp(440px,68vh,760px)!important;min-height:440px!important;max-height:760px!important;overflow:hidden!important;position:relative;touch-action:none;}
+#mont #vs{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0;border:0;border-radius:0;background:transparent;}
+</style>
+<style id="comfortable-dark-theme">
+/* Comfortable dark workspace theme: preserve layout and all existing interactions. */
+:root{
+ --bg:#20262d;--panel:#2a323a;--panel2:#252d35;--line:#46515c;
+ --text:#e5eaf0;--muted:#aab5c0;--cyan:#9bc5b5;--blue:#9bb8d1;
+ --orange:#d7a477;--pink:#d99aa0;--green:#91c7a5;
+ --fg:#e5eaf0;--bd:#46515c;--mut:#aab5c0;--card:#2a323a;
+ --ac:#b77b69;--ac2:#88aa9b;--box:#303941;
+}
+html,body{background:#20262d!important;color:#e5eaf0!important}
+body{background:radial-gradient(900px 480px at 78% -8%,#34414c,transparent 66%),#20262d!important}
+header,main,footer{color:#e5eaf0}
+.panel,.hero aside,.editor-library,.editor-work,.validation-panel{
+ background:#2a323a!important;border-color:#46515c!important;color:#e5eaf0!important;box-shadow:none!important
+}
+.hero aside{background:#303b42!important}
+.nav button,.tabs button{color:#aab5c0!important}
+.nav button.active,.tabs button.active{background:#354740!important;border-color:#587568!important;color:#c4dfd3!important}
+.nav button:hover,.tabs button:hover{background:#343d45!important;color:#eef2f5!important}
+.field label,.panel h3,.panel h4,label,th{color:#d2dbe3!important}
+input[type=number],select,#mont input,#mont select,textarea{
+ background:#20272e!important;color:#e5eaf0!important;border-color:#52606c!important;color-scheme:dark
+}
+input::placeholder,textarea::placeholder{color:#8996a2!important}
+input[type=range]{accent-color:#9bc5b5}
+.btn{background:#789c8d!important;color:#101a17!important}
+.btn:hover{background:#8eafa1!important}
+.secondary{background:#39434b!important;color:#e3e9ee!important;border-color:#596671!important}
+.secondary:hover{background:#46525c!important}
+.metric,.chart,.code,.step,.block,.verify,.tag{
+ background:#252d35!important;border-color:#46515c!important;color:#e1e7ed!important
+}
+.metric span,.muted,.sub,.step p,.verify small{color:#aab5c0!important}
+.metric b{color:#e5eaf0!important}
+.code{color:#c9d9d2!important}
+.hint,.montage-explain{background:#303d40!important;color:#d8e4e0!important;border-left-color:#88aa9b!important}
+.hint.warn{background:#453831!important;color:#f0d5bf!important;border-left-color:#d7a477!important}
+.step:before{background:#3d5149!important;color:#c4dfd3!important}
+.tag{color:#c0d8ce!important;background:#303b3d!important}
+td,th{border-bottom-color:#46515c!important}
+.montage-svg{background:#252d35!important;border-color:#46515c!important}
+.montage-svg text{fill:#e5eaf0!important}
+.montage-svg .wire{stroke:#b7c9c2!important}
+.montage-svg .block-shape,.montage-svg .sum-shape{fill:#354149!important;stroke:#9bb8aa!important}
+.montage-svg .node.focus .block-shape,.montage-svg .node.focus .sum-shape{stroke:#d7a477!important}
+.montage-controls button{background:#303941!important;border-color:#52606c!important;color:#dce4e9!important}
+.montage-controls button.active{background:#4a4037!important;border-color:#bd936d!important;color:#f0c69f!important}
+#vtools{background:#252d35!important;border-color:#46515c!important}
+#vtools button{background:#303941!important;color:#e0e7ec!important;border-color:#52606c!important}
+#vtools #vwire.active{background:#354740!important;border-color:#789c8d!important;color:#c4dfd3!important}
+#vs{background-color:#252d35!important;background-image:linear-gradient(#343e47 1px,transparent 1px),linear-gradient(90deg,#343e47 1px,transparent 1px)!important;border-color:#52606c!important}
+#vs text{fill:#e5eaf0!important}
+#vs .wire{stroke:#b7c9c2!important}
+#vs .wire.sel{stroke:#e0aa79!important}
+#vs .pt{fill:#303b43!important;stroke:#9bb8aa!important}
+#vs .pt.on{fill:#d7a477!important}
+#mont .canvas-viewport{background-color:#252d35!important;background-image:radial-gradient(#46515c .8px,transparent .8px)!important;border-color:#52606c!important}
+#mont .canvas-actions{background:#2a323a!important;border-color:#46515c!important}
+#mont .canvas-actions button,#mont .p{background:#303941!important;color:#e2e8ed!important;border-color:#52606c!important}
+#mont .p small{color:#aab5c0!important}
+#mont .p strong{color:#d7e2e9!important}
+#mont .editor-topbar{background:#2a323a!important;border-color:#46515c!important}
+#mont .canvas-hint,#mont .editor-help,.lib-caption{color:#aab5c0!important}
+#mont #vselection{color:#d6ad91!important}
+#mont .verify,#mont .validation-panel{background:#2a323a!important}
+#mont .ok{color:#91c7a5!important}#mont .bad{color:#e3a0a5!important}
+#vmsg{color:#e5eaf0}
+.logo{background:#789c8d!important;color:#14201b!important}
+footer,.footer-credit{color:#aab5c0!important}
+
+/* Readability correction: brighten all headings and title-like labels on dark surfaces. */
+:root{--heading:#f1f4f6;--heading-soft:#dce5eb;--heading-accent:#a9d2c2}
+h1,h2,h3,h4,h5,h6,
+header h1,main h1,main h2,main h3,main h4,
+.hero h2,.panel h2,.panel h3,.panel h4,
+.montage-head,.montage-head h2,.montage-head h3,
+.editor-section-head,.editor-section-head h3,
+.parameter-panel h3,.validation-panel h3,
+#mont h2,#mont h3,#mont h4,
+#tp1 h2,#tp1 h3,#tp1 h4,#tp2 h2,#tp2 h3,#tp2 h4,
+#blocks h2,#blocks h3,#blocks h4{
+ color:var(--heading)!important;
+}
+.hero h2 em,.hero h2 strong,.panel h2 em{color:var(--heading-accent)!important}
+.panel b,.panel strong,.editor-library strong,.editor-work strong,
+.validation-panel strong,.canvas-actions strong,.editor-topbar strong,
+.field label,.field b,legend,summary,th{
+ color:var(--heading-soft)!important;
+}
+.panel p,.panel li,.panel .description,.panel .caption,
+.editor-library p,.editor-work p,.validation-panel p{
+ color:#c3cdd5;
+}
+.sub,.muted,.lib-caption,.editor-help,.canvas-hint{color:#b8c4ce!important}
+
+</style>
+
+<style id="mobile-responsive-fix">
+
+/* Responsive layout: phones and tablets. Keep desktop styling and editor logic intact. */
+@media (max-width: 900px){
+  header{gap:12px;flex-wrap:wrap}
+  header .brand{min-width:0}
+  .hero{grid-template-columns:1fr;gap:12px}
+  .grid,.two{grid-template-columns:minmax(0,1fr)}
+  .charts{grid-template-columns:1fr}
+  .wide{grid-column:auto}
+  .editor-layout{grid-template-columns:minmax(0,1fr)!important}
+  #mont .editor-library{order:1}
+  #mont .editor-work{order:2}
+  #mont .validation-panel{order:3}
+  #mont #vlib{grid-template-columns:repeat(2,minmax(0,1fr));max-height:320px}
+  #mont #vlib .lib-caption{grid-column:1/-1}
+}
+@media (max-width: 600px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{font-size:14px;overflow-x:hidden}
+  header,main,footer{width:100%;padding:11px}
+  header{align-items:flex-start}
+  .logo{width:38px;height:38px;flex:0 0 38px;font-size:19px}
+  h1{font-size:18px;line-height:1.25}
+  .sub{font-size:11px}
+  .hero{padding:10px 0 16px}
+  .hero h2{font-size:clamp(25px,7vw,34px)}
+  .panel,.hero aside{padding:12px;border-radius:12px}
+  .nav,.tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding-bottom:5px;gap:6px}
+  .nav button,.tabs button{flex:0 0 auto;white-space:nowrap;padding:9px 11px;font-size:12px}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metric b{font-size:14px}
+  .blocks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .actions{gap:7px}
+  .actions button,.btn,.secondary{min-height:40px}
+  .actions button{flex:1 1 auto}
+  .charts{grid-template-columns:minmax(0,1fr)}
+  .chart canvas{height:180px}
+  table{display:block;max-width:100%;overflow-x:auto;white-space:normal}
+  td,th{min-width:90px;padding:7px}
+  .code{font-size:11px;overflow-x:auto;overflow-wrap:anywhere}
+  /* Montage controls and library */
+  #mont .interactive-intro{padding:12px!important}
+  #mont .editor-topbar{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:10px}
+  #mont .model-picker{width:100%;min-width:0;max-width:none}
+  #mont .editor-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  #mont .editor-actions button{min-width:0;white-space:normal;padding:9px 7px;font-size:12px}
+  #mont .editor-layout{display:flex!important;flex-direction:column;gap:10px}
+  #mont .editor-library,#mont .editor-work,#mont .validation-panel{width:100%;min-width:0;padding:10px}
+  #mont .editor-library{order:1}
+  #mont .editor-work{order:2}
+  #mont .validation-panel{order:3}
+  #mont #vlib{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:260px;overflow-y:auto;gap:7px}
+  #mont #vlib .p{min-width:0;padding:8px;font-size:12px;white-space:normal}
+  #mont #vlib .lib-caption{grid-column:1/-1}
+  #mont .canvas-head{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+  #mont .canvas-hint{display:block;white-space:normal;font-size:11px}
+  #mont #vtools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  #mont #vtools button{min-width:0;padding:9px 5px;font-size:11px;white-space:normal}
+  #mont .canvas-viewport{width:100%;height:clamp(190px,50vw,290px)!important;min-height:190px!important;max-height:290px!important;overflow:hidden!important;border-radius:9px;touch-action:none}
+  #mont #vs{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;display:block}
+  #mont .canvas-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:8px;margin-top:9px}
+  #mont .canvas-actions button{width:100%;min-width:0;padding:9px 6px;font-size:12px;white-space:normal}
+  #mont .parameter-panel{padding:9px}
+  #mont #vpar{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #mont #vpar label{min-width:0;font-size:11px}
+  #mont #vpar input{min-width:0;font-size:14px}
+  #mont .validation-panel{margin-top:10px}
+  #mont #vmsg{font-size:13px;overflow-wrap:anywhere}
+  #mont #vsc{max-width:100%;overflow:hidden}
+}
+@media (max-width: 360px){
+  header,main,footer{padding:9px}
+  .panel,.hero aside{padding:10px}
+  #mont .editor-actions{grid-template-columns:1fr 1fr}
+  #mont #vtools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #mont #vlib{grid-template-columns:1fr}
+  #mont #vpar{grid-template-columns:1fr}
+}
+
+
+/* TP1 montage image gallery */
+.tp1-montage-image{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;background:#fff;border:1px solid var(--line, #475569);border-radius:12px;margin:14px auto;padding:8px}
+.montage-gallery-card{margin-top:14px}
+.montage-details{margin-top:10px;gap:18px}
+.montage-details ul{margin:8px 0 0;padding-left:22px}
+.montage-details li{margin:5px 0;line-height:1.55}
+@media(max-width:720px){.tp1-montage-image{max-height:none;padding:4px}.montage-details{grid-template-columns:1fr!important}}
+</style>
+<style id="mobile-responsive-refinement">
+
+/* Responsive refinement: phone-first layout without changing any simulation/editor logic. */
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%;max-width:100%;overflow-x:hidden;scroll-padding-top:12px}
+body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
+header,main,footer{max-width:100%;min-width:0}
+main{min-width:0}
+img,svg,canvas,video{max-width:100%}
+.panel,.page,.hero,.grid,.two,.charts,.metric,.editor-layout,.editor-work,.editor-library{min-width:0}
+.grid,.two,.charts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nav,.tabs{max-width:100%;min-width:0;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.nav button,.tabs button{flex:0 0 auto}
+input,select,textarea,button{max-width:100%;font:inherit}
+button{touch-action:manipulation}
+.tp1-montage-image{width:100%;height:auto;object-fit:contain}
+.montage-gallery-card,.montage-details{min-width:0;max-width:100%}
+
+@media (max-width: 900px){
+  header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .grid,.two,.charts{grid-template-columns:minmax(0,1fr)}
+  .wide{grid-column:auto}
+  .panel{min-width:0}
+  .editor-layout{grid-template-columns:minmax(0,1fr)!important}
+  #mont .editor-library{order:1}
+  #mont .editor-work{order:2}
+  #mont .validation-panel{order:3}
+}
+@media (max-width: 600px){
+  body{font-size:14px;line-height:1.5}
+  header,main,footer{width:100%;padding-left:12px;padding-right:12px}
+  header{gap:10px}
+  header .brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1 1 220px}
+  header .brand>div:last-child{min-width:0}
+  header .brand h1{font-size:clamp(17px,5vw,21px);overflow-wrap:anywhere}
+  header>.sub{margin-left:47px}
+  .agency-credit{font-size:10px;line-height:1.3}
+  .nav,.tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;gap:7px;padding:5px 1px 9px;margin-left:0;margin-right:0;scroll-snap-type:x proximity}
+  .nav button,.tabs button{scroll-snap-align:start;white-space:nowrap;min-height:40px;padding:9px 12px;font-size:12px}
+  .page{width:100%;min-width:0}
+  .hero{padding-top:10px;gap:12px}
+  .hero h2{font-size:clamp(25px,7vw,34px);line-height:1.15}
+  .panel,.hero aside{padding:13px;border-radius:12px;margin-left:0;margin-right:0}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .metric{min-width:0;padding:10px}
+  .metric b{font-size:clamp(13px,3.8vw,17px);overflow-wrap:anywhere}
+  .blocks{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px}
+  .actions button,.btn,.secondary{min-height:42px}
+  .actions button{flex:1 1 130px}
+  .charts{grid-template-columns:minmax(0,1fr)!important}
+  .chart{min-width:0;max-width:100%;overflow:hidden}
+  .chart canvas{display:block;width:100%!important;max-width:100%;height:190px}
+  table{display:block;width:100%;max-width:100%;overflow-x:auto;white-space:normal;-webkit-overflow-scrolling:touch}
+  th,td{min-width:105px;padding:8px;font-size:12px}
+  .code{max-width:100%;overflow-x:auto;overflow-wrap:anywhere;white-space:pre-wrap}
+  .tp1-montage-image{display:block;width:100%;max-width:100%;height:auto;max-height:none;padding:3px;margin:10px auto;border-radius:8px}
+  .montage-gallery-card{padding:11px!important;margin-top:12px}
+  .montage-details{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+  .montage-details>*{min-width:0}
+  .montage-details ul{padding-left:19px}
+  /* Interactive Simulink editor: controls and canvas remain usable on narrow screens. */
+  #mont .interactive-intro{padding:12px!important}
+  #mont .editor-topbar{display:flex!important;flex-direction:column;align-items:stretch;gap:10px;padding:10px}
+  #mont .model-picker{width:100%;min-width:0;max-width:none}
+  #mont .editor-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%}
+  #mont .editor-actions button{min-width:0;min-height:42px;padding:9px 6px;font-size:12px;white-space:normal}
+  #mont .editor-layout{display:flex!important;flex-direction:column;gap:10px}
+  #mont .editor-library,#mont .editor-work,#mont .validation-panel{width:100%;min-width:0;padding:10px}
+  #mont #vlib{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px;max-height:290px;overflow-y:auto;overflow-x:hidden;padding:2px}
+  #mont #vlib .p{width:100%;min-width:0;padding:9px 7px;font-size:12px;white-space:normal;overflow-wrap:anywhere}
+  #mont #vlib .lib-caption{grid-column:1/-1}
+  #mont .canvas-head{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+  #mont .canvas-hint{display:block;white-space:normal;font-size:11px}
+  #mont #vtools{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;position:static}
+  #mont #vtools button{min-width:0;min-height:40px;padding:8px 4px;font-size:11px;white-space:normal;overflow-wrap:anywhere}
+  #mont .canvas-viewport{width:100%;height:clamp(340px,58vh,480px)!important;min-height:340px!important;max-height:480px!important;overflow:hidden!important;border-radius:9px;touch-action:none}
+  #mont #vs{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important}
+  #mont .canvas-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:8px;margin-top:9px}
+  #mont .canvas-actions button{width:100%;min-width:0;min-height:42px;padding:9px 5px;font-size:12px;white-space:normal}
+  #mont .parameter-panel{padding:9px}
+  #mont #vpar{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+  #mont #vpar label{min-width:0;font-size:11px;overflow-wrap:anywhere}
+  #mont #vpar input{width:100%;min-width:0;min-height:40px;font-size:14px}
+  #mont #vmsg{font-size:13px;overflow-wrap:anywhere}
+  #mont #vsc{width:100%;max-width:100%;overflow-x:auto}
+}
+@media (max-width: 380px){
+  header,main,footer{padding-left:9px;padding-right:9px}
+  .logo{width:35px;height:35px;flex-basis:35px}
+  .metrics,.blocks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #mont #vtools{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #mont #vlib{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #mont #vpar{grid-template-columns:minmax(0,1fr)!important}
+  #mont .canvas-viewport{height:340px!important;min-height:340px!important}
+}
+
+
+/* Slightly wider graph/results column than the parameter controls */
+@media (min-width: 851px){
+  #tp1sim > .grid,
+  #tp2sim > .grid{
+    grid-template-columns: minmax(270px, .92fr) minmax(0, 1.08fr) !important;
+    align-items: start;
+  }
+}
+@media (max-width: 850px){
+  #tp1sim > .grid,
+  #tp2sim > .grid{grid-template-columns:minmax(0,1fr) !important;}
+}
+</style>
+</head><body>
+<header><div class="brand"><div class="logo">U</div><div><h1>USTHB Virtual Lab</h1><div class="sub">Vibrations & Ondes · Modélisation · Simulation</div><div class="agency-credit">A learning experience developed by <strong><a href="https://portfolio-five-lovat-zf59t4llqk.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit AUREN Agency website">AUREN Agency</a></strong></div></div></div><span class="sub">L2 / AUTO</span></header>
+<main>
+<section class="hero"><div><h2>Comprendre le montage.<br><em>Simuler. Analyser.</em></h2><p class="muted">This educational laboratory was developed to match the requirements and practical work of TP1 and TP2. It includes adjustable parameters, automatically recalculated graphs, theoretical explanations, and guided setups for MATLAB / Simulink / Simscape.</p></div><aside><b>Équation commune aux deux TPs</b><p class="equation">m ẍ + c ẋ + kx = F(t)</p><small class="muted">Les simulations du navigateur sont des modèles numériques pédagogiques. Les montages MATLAB officiels sont expliqués séparément.</small></aside></section>
+<nav class="nav"><button class="active" data-page="tp1">TP1 · Vibrations & Ondes</button><button data-page="tp2">TP2 · Résonance & Dualité RLC</button><button data-page="mont">Montage interactif</button><button data-page="blocks">Bibliothèque des blocs</button></nav>
+
+<section class="page active" id="tp1">
+<div class="tabs"><button class="active" data-sub="tp1sim">Simulations & graphes</button><button data-sub="tp1build">Montage Simulink</button><button data-sub="tp1theory">Théorie</button><button data-sub="tp1rlc">Analogie RLC</button></div>
+<div class="subpage active" id="tp1sim">
+<div class="grid"><aside class="panel"><h3>Paramètres TP1</h3>
+<div class="field"><label>Expérience officielle</label><select id="t1case"><option value="free">TP 1.1 — Non amorti (c=0)</option><option value="under">TP 2.1 — Sous-amorti (c=6)</option><option value="critical">TP 2.1 — Critique (c=20)</option><option value="over">TP 2.1 — Sur-amorti (c=40)</option><option value="forced">TP 3.1 — Forcé (c=4, F₀=5, ω=8)</option></select></div>
+<div class="field"><label>Masse m <output id="t1mo"></output></label><input id="t1m" type="range" min=".2" max="5" step=".1" value="1"></div>
+<div class="field"><label>Raideur k <output id="t1ko"></output></label><input id="t1k" type="range" min="10" max="500" step="5" value="100"></div>
+<div class="field"><label>Amortissement c <output id="t1co"></output></label><input id="t1c" type="range" min="0" max="60" step=".1" value="0"></div>
+<div class="field"><label>x(0) <output id="t1xo"></output></label><input id="t1x0" type="range" min="0" max=".08" step=".001" value=".02"></div>
+<div class="field"><label>v(0) <output id="t1vo"></output></label><input id="t1v0" type="range" min="-.5" max=".5" step=".01" value="0"></div>
+<div class="field"><label>Force F₀ <output id="t1fo"></output></label><input id="t1f0" type="range" min="0" max="20" step=".5" value="0"></div>
+<div class="field"><label>Pulsation ω <output id="t1wo"></output></label><input id="t1w" type="range" min="2" max="20" step=".5" value="8"></div>
+<div class="field"><label>Durée <output id="t1to"></output></label><input id="t1dur" type="range" min="1" max="15" step=".5" value="5"></div>
+<div class="actions"><button class="btn" id="t1run">Simuler</button><button class="btn secondary" id="t1reset">Valeurs officielles</button></div><div class="hint" id="t1regime"></div></aside>
+<div class="panel"><h3>Résultats temporels</h3><div class="metrics"><div class="metric"><span>ω₀</span><b id="t1omega0">—</b></div><div class="metric"><span>ζ</span><b id="t1zeta">—</b></div><div class="metric"><span>T₀</span><b id="t1period">—</b></div><div class="metric"><span>c critique</span><b id="t1cc">—</b></div></div>
+<div class="charts"><div class="chart"><h4>Déplacement x(t) · m</h4><canvas id="t1x" width="700" height="270"></canvas></div><div class="chart"><h4>Vitesse v(t) · m/s</h4><canvas id="t1v" width="700" height="270"></canvas></div><div class="chart"><h4>Accélération a(t) · m/s²</h4><canvas id="t1a" width="700" height="270"></canvas></div><div class="chart"><h4>Force F(t) · N</h4><canvas id="t1f" width="700" height="270"></canvas></div></div><div class="hint" id="t1readout">Choisir un cas puis cliquer sur Simuler.</div></div></div>
+<div class="panel" style="margin-top:14px"><h3>Courbe de réponse fréquentielle TP1 — c=4 N·s/m, F₀=5 N</h3><p class="muted">Balayage officiel : ω = 2 à 20 rad/s par pas de 2. L'amplitude est calculée à partir de la réponse harmonique en régime permanent.</p><div class="chart"><canvas id="t1sweep" width="1000" height="300"></canvas></div><div class="hint" id="t1sweepinfo"></div></div>
+</div>
+<div class="subpage" id="tp1build" style="display:none">
+<div class="panel montage-intro">
+  <div class="montage-head"><div>
+    <h3>Montages MATLAB / Simulink & Simscape — TP1</h3>
+    <p class="muted">Les schémas fournis pour reproduire les expériences du TP1. Consultez chaque montage, ses paramètres et les points importants avant de le reconstruire dans MATLAB.</p>
+  </div><span class="tag">TP1 · 4 schémas</span></div>
+  <div class="hint">Les images sont présentées dans l'ordre pédagogique du TP. Les paramètres ci-dessous proviennent de l'énoncé fourni. Les valeurs qui ne sont pas précisées dans le TP ne sont pas supposées.</div>
+</div>
+
+<div class="panel montage-gallery-card">
+  <div class="montage-head"><div><h3>1. Régime libre non amorti — Simulink</h3><p class="muted">Modèle mécanique du second ordre avec force extérieure nulle et amortissement nul.</p></div><span class="tag">TP 1.1</span></div>
+  <img class="tp1-montage-image" src="data:image/webp;base64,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" alt="Montage Simulink du régime libre non amorti"/>
+  <div class="two montage-details">
+    <div><b>Paramètres à régler</b><ul><li>m = 1 kg ; k = 100 N/m</li><li>c = 0 N·s/m ; F(t) = 0</li><li>x(0) = 0,02 m ; v(0) = 0 m/s</li></ul></div>
+    <div><b>À observer</b><ul><li>Deux intégrateurs successifs : accélération → vitesse → position.</li><li>Le retour d'amortissement est nul ; le retour de raideur vaut k = 100.</li><li>Observer x(t) sur le Scope et mesurer T₀.</li></ul></div>
+  </div>
+</div>
+
+<div class="panel montage-gallery-card">
+  <div class="montage-head"><div><h3>2. Comparaison Simscape / Simulink — système amorti</h3><p class="muted">Montage combiné montrant le circuit électrique et le modèle différentiel équivalent.</p></div><span class="tag">Analogie électromécanique</span></div>
+  <img class="tp1-montage-image" src="data:image/webp;base64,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" alt="Montage combiné Simscape et Simulink"/>
+  <div class="two montage-details">
+    <div><b>Partie Simulink</b><ul><li>Entrée constante nulle pour l'étude libre.</li><li>Gain de raideur k = 100.</li><li>Gain d'amortissement c = 6.</li><li>Deux intégrateurs pour obtenir vitesse et position.</li></ul></div>
+    <div><b>Partie Simscape</b><ul><li>Le circuit RLC représente l'analogie Force–Tension.</li><li>Comparer les grandeurs électriques et mécaniques selon le tableau d'analogie du TP.</li><li>Ne pas inventer les réglages de la source si l'énoncé ne les précise pas.</li></ul></div>
+  </div>
+</div>
+
+<div class="panel montage-gallery-card">
+  <div class="montage-head"><div><h3>3. Circuit RLC série — Simscape Electrical</h3><p class="muted">Circuit physique utilisé pour étudier l'analogie avec l'oscillateur mécanique.</p></div><span class="tag">TP 2.2</span></div>
+  <img class="tp1-montage-image" src="data:image/webp;base64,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" alt="Circuit RLC série Simscape avec capteurs de courant et tension"/>
+  <div class="two montage-details">
+    <div><b>Paramètres à régler</b><ul><li>L = 1 H ; R = 6 Ω ; C = 0,01 F</li><li>Tension initiale du condensateur Vc(0) = 2 V</li><li>Charge initiale q(0) = C·Vc(0) = 0,02 C</li><li>Courant initial i(0) = 0 A pour la réponse libre</li></ul></div>
+    <div><b>Connexions et mesures</b><ul><li>R, L et C dans une boucle série.</li><li>Current Sensor en série pour mesurer i(t).</li><li>Voltage Sensor en parallèle sur le condensateur pour mesurer Uc(t).</li><li>Ajouter Electrical Reference et Solver Configuration, puis les PS-Simulink Converter vers le Scope.</li></ul></div>
+  </div>
+</div>
+
+<div class="panel montage-gallery-card">
+  <div class="montage-head"><div><h3>4. Régime forcé harmonique — Simulink</h3><p class="muted">Réponse du système soumis à une excitation sinusoïdale.</p></div><span class="tag">TP 3.1</span></div>
+  <img class="tp1-montage-image" src="data:image/webp;base64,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xTe1y7kEPuXf/OtQX1YXtcu/+dagvqwva5d/861BfVheI5asL2sVFhe1xuhy7/51qC+rC9rl3/zrUF9WF7XLv/nWoL6sL2sVFhfLV+3OWrC9k6XgXtcu/+dagvqwva5d/861BfVhe1y7/51qC+gIvzJJ0g+jaFcGWag7CwWEvfpQtzwUiXFeBVoHnfn2uXf/OtQX1YXtcu/+dagvqwva5d/861BM8UIL69OlV7XP3ZajomqNUHe9ZFEOKzLD9nr169evXr169evXr169evXr169evXr169evXr169evXr169evXr169evXr169evXr169evXr1syWiJwzdWtslYQ8FHd3YSOQNwaBAUQ471/69evXr169evXr169evXr169evXr169evXr169evXr169evXr169evXr169evXr169evXr169Okqn+fGibHjCqi4ayMUoYjHfn2uXf/OtQX1YXtcu/+dagvqwva5d/861BfVhe1y7/5ZAXw9aGkHh8lS1qmbAAP70pzXJs0//0PHn9sDxQ57aSzTFUKeGaeba/+UJOE9Ic9tJZpiqFPDNPJuYJ9jiMEQLUiVQWLBJAAAAAAAAGJSeJtwre6Uplbo9bhAS+E3kZCL8xFAK4lQwNkQUmfXdXDV8NK67Mccrg9WMlt5OyuLLDy1+QXrVg1Rs9TeRjvEftju9qEzzvKS363xXvTnRV5FErkz9ZwUQMWdRNgugw1JTcZ1if7LAAAAATx9Au5QvoJ2Eo/2gnKvjb9H+EIwoY3HcgcznwEz4fHTTmPq4mJwCG11EYaeAgkyB7V8am73ixAJvT8+kvwgNroFG4L3QoWAe+UKv+IFBBIDjd7UaGck8UmInJwBqsU4Hi9kd/WVCj1okfb+IhPaxIrPxDQRpKwqK9galr+iX4MKJHxoSO9yrqI0EKdP+Fg7y6MuFbQiSu3zIoVYWG4NBtyxUJCzf4oe2fkGLeFCfYShvGWFeh89Eg3dyawa3onnINeVW5sArFYnZWQGsPbAVRNF4Ol5pUtAvwX6gV8+YuQn+9zL75gn89cieBBnDEx4SIkbiAbekeEcaQ50qsceqPdxhZoMfypZ/WrEsl4Btu+bx88PQ0AEY7lQ4iheQAxdlas+IdNpNeXdsUJfGeDSR0jqvyAqhwJloNtm+g+ajXpV1tVX4//TAFrM5m5WSlx30LnKQqOC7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" alt="Montage Simulink du régime forcé harmonique"/>
+  <div class="two montage-details">
+    <div><b>Paramètres à régler</b><ul><li>m = 1 kg ; k = 100 N/m ; c = 4 N·s/m</li><li>F₀ = 5 N ; ω = 8 rad/s</li><li>F(t) = 5 cos(8t) ; x(0) = 0 ; v(0) = 0</li></ul></div>
+    <div><b>À observer</b><ul><li>Le bloc Sine Wave fournit l'excitation harmonique.</li><li>Le retour inférieur représente c·v(t) avec c = 4.</li><li>Le retour supérieur représente k·x(t) avec k = 100.</li><li>Observer la disparition du transitoire et mesurer l'amplitude et le déphasage.</li></ul></div>
+  </div>
+</div>
+
+<div class="panel" style="margin-top:14px">
+  <h3>Valeurs des différents régimes — même modèle Simulink</h3>
+  <p class="muted">Pour les trois cas amortis ci-dessous, gardez le même schéma du second ordre et changez uniquement le gain d'amortissement c.</p>
+  <table><tr><th>Essai</th><th>m</th><th>k</th><th>c</th><th>Excitation</th><th>Comportement attendu</th></tr>
+  <tr><td>TP 1.1</td><td>1 kg</td><td>100 N/m</td><td>0</td><td>F(t)=0</td><td>Non amorti</td></tr>
+  <tr><td>TP 2.1 — sous-amorti</td><td>1 kg</td><td>100 N/m</td><td>6 N·s/m</td><td>F(t)=0</td><td>Oscillations amorties</td></tr>
+  <tr><td>TP 2.1 — critique</td><td>1 kg</td><td>100 N/m</td><td>20 N·s/m</td><td>F(t)=0</td><td>Retour le plus rapide sans oscillation</td></tr>
+  <tr><td>TP 2.1 — sur-amorti</td><td>1 kg</td><td>100 N/m</td><td>40 N·s/m</td><td>F(t)=0</td><td>Retour lent sans oscillation</td></tr>
+  <tr><td>TP 3.1 — forcé</td><td>1 kg</td><td>100 N/m</td><td>4 N·s/m</td><td>5 cos(8t) N</td><td>Réponse forcée et résonance</td></tr></table>
+  <div class="hint warn">Important : le schéma du cas libre amorti c=6 peut être réutilisé pour c=20 et c=40 en modifiant le gain correspondant. Les deux montages Simulink fournis ici sont des modèles de référence ; ce ne sont pas des fichiers MATLAB exécutables (.slx).</div>
+</div>
+</div>
+<div class="subpage" id="tp1theory" style="display:none"><div class="two"><div class="panel"><h3>Équation et paramètres caractéristiques</h3><div class="code">m ẍ(t) + c ẋ(t) + k x(t) = F(t)
+
+ẍ(t) = [F(t) − c ẋ(t) − kx(t)] / m
+
+ω₀ = √(k/m)
+c_c = 2√(mk)
+ζ = c/c_c
+T₀ = 2π/ω₀</div><table><tr><th>Condition</th><th>Régime</th><th>Observation</th></tr><tr><td>ζ=0</td><td>Non amorti</td><td>Oscillations persistantes</td></tr><tr><td>0&lt;ζ&lt;1</td><td>Sous-amorti</td><td>Oscillations amorties</td></tr><tr><td>ζ=1</td><td>Critique</td><td>Retour le plus rapide sans oscillation</td></tr><tr><td>ζ&gt;1</td><td>Sur-amorti</td><td>Retour lent sans oscillation</td></tr></table></div><div class="panel"><h3>Formules TP1 à connaître</h3><div class="code">T_d = T₀ / √(1 − ζ²)
+
+δ = ln[x(t) / x(t + T_d)]
+δ = ζ ω₀ T_d
+
+F(t) = F₀ cos(ωt)
+X(ω) = F₀ / √[(k − mω²)² + (cω)²]
+
+ω_r = ω₀ √(1 − 2ζ²)
+X_max = F₀ / [2ζk√(1 − ζ²)]
+
+E_m = ½mv² + ½kx²
+dE_m/dt = −c v² ≤ 0</div><p class="muted">Pour le cas TP1 3.1, m=1, k=100, c=4, F₀=5 et ω balayée de 2 à 20 rad/s par pas de 2.</p></div></div></div>
+<div class="subpage" id="tp1rlc" style="display:none">
+<div class="two">
+<div class="panel"><h3>Analogie Force–Tension (TP1)</h3><table><tr><th>Mécanique</th><th>Électrique</th></tr><tr><td>F(t)</td><td>u(t)</td></tr><tr><td>x(t)</td><td>q(t)</td></tr><tr><td>v(t)=x′(t)</td><td>i(t)=q′(t)</td></tr><tr><td>m</td><td>L</td></tr><tr><td>c</td><td>R</td></tr><tr><td>k</td><td>1/C</td></tr></table><div class="hint">TP1 : L=1 H, R=6 Ω, C=0,01 F, Vc(0)=2 V, donc q(0)=C·Vc0=0,02 C. Pour la réponse libre, u(t)=0 et i(0)=0 A.</div></div>
+<div class="panel"><h3>Montage Simscape Electrical — RLC série</h3><div class="steps"><div class="step"><div><b>Placer les composants en série</b><p>Former une seule boucle : source → Resistor R=6 Ω → Inductor L=1 H → Current Sensor → Capacitor C=0,01 F → retour à la source. Respecter les bornes et la polarité du condensateur.</p></div></div><div class="step"><div><b>Source, référence et solveur</b><p>Le PDF3 montre une source de tension AC. Le schéma ne précise pas lisiblement son amplitude ni sa fréquence : reprenez ces valeurs de l’énoncé du TP, sans les deviner. Pour un essai de réponse libre, imposez u(t)=0. Ajouter Electrical Reference et Solver Configuration si le réseau est Simscape physique. Si vous utilisez Specialized Power Systems, employer powergui à la place et ne pas mélanger les familles.</p></div></div><div class="step"><div><b>Condition initiale</b><p>Régler la tension initiale du condensateur à Vc(0)=2 V. La charge initiale vaut q(0)=C·Vc(0)=0,02 C ; courant initial i(0)=0 A.</p></div></div><div class="step"><div><b>Mesures</b><p>Placer Current Sensor en série pour mesurer i(t). Placer Voltage Sensor en parallèle aux bornes du condensateur pour mesurer Uc(t). Envoyer les sorties des capteurs vers des PS-Simulink Converter puis vers Scope.</p></div></div></div></div>
+</div>
+<div class="panel rlc-guide" style="margin-top:14px"><h3>Modèle Simulink équivalent — RLC série</h3><p>La même analogie s’écrit sous forme d’une équation différentielle sur la charge q(t) :</p><div class="formula">L q̈(t) + R q̇(t) + q(t)/C = u(t)</div><div class="code">q̈(t) = [u(t) − R·i(t) − q(t)/C] / L
+TP1 : L = 1 H ; R = 6 Ω ; C = 0,01 F
+Gain après Sum : 1/L = 1 ; Gain de retour R = 6 ; Gain de retour 1/C = 100
+Integrator 1 : i(t), IC = 0 A ; Integrator 2 : q(t), IC = 0,02 C</div>
+<div class="steps"><div class="step"><div><b>1 — Entrée et Sum</b><p>Pour le régime libre, utiliser Constant=0. Régler Sum sur +−− : u(t), −R·i(t), −q(t)/C.</p></div></div><div class="step"><div><b>2 — Gain 1/L</b><p>Placer Gain=1/L=1 après le sommateur. La sortie correspond à q̈(t).</p></div></div><div class="step"><div><b>3 — Deux intégrateurs</b><p>Le premier fournit i(t)=q̇(t), avec IC=0. Le second fournit q(t), avec IC=0,02 C.</p></div></div><div class="step"><div><b>4 — Retours et Scope</b><p>Brancher i(t) vers Gain R=6 puis une entrée négative du Sum ; brancher q(t) vers Gain 1/C=100 puis l’autre entrée négative. Envoyer q(t), i(t) et éventuellement q̈(t) vers Scope via Mux.</p></div></div></div>
+<div class="hint warn">Le montage électrique fourni dans votre PDF3 est une boucle R–L–C série. Le courant se mesure en série et la tension Uc se mesure aux bornes du condensateur. Attention : Uc(t)=q(t)/C ; Uc et q ne sont pas numériquement identiques.</div></div>
+</div>
+</section>
+
+<section class="page" id="tp2">
+<div class="tabs"><button class="active" data-sub="tp2sim">Simulateur & balayage</button><button data-sub="tp2build">Montages Simulink / Simscape</button><button data-sub="tp2theory">Préparation théorique</button></div>
+<div class="subpage active" id="tp2sim">
+<div class="grid"><aside class="panel"><h3>Paramètres TP2 officiels</h3>
+<div class="field"><label>Taux d'amortissement ζ</label><select id="zsel"><option value=".04">ζ₁ = 0,04</option><option value=".12">ζ₂ = 0,12</option><option value=".30">ζ₃ = 0,30</option></select></div>
+<div class="field"><label>Masse m (kg)</label><input id="m2" type="number" value="2.5" step=".1"></div><div class="field"><label>Raideur k (N/m)</label><input id="k2" type="number" value="2500" step="10"></div>
+<div class="field"><label>Force F₀ (N)</label><input id="f2" type="number" value="15" step=".5"></div><div class="field"><label>Pulsation ω (rad/s)</label><input id="w2" type="number" value="31.62" step=".01"></div><div class="field"><label>Durée (s)</label><input id="dur2" type="number" value="2.5" step=".1"></div><div class="field"><label>Position initiale x(0) (m)</label><input id="x02" type="number" value="0" step=".001"></div><div class="field"><label>Vitesse initiale v(0) (m/s)</label><input id="v02" type="number" value="0" step=".001"></div>
+<div class="actions"><button class="btn" id="run2">Simuler TP2</button><button class="btn secondary" id="reset2">Valeurs officielles</button></div><div class="hint" id="status2"></div></aside>
+<div class="panel"><h3>Réponse temporelle TP2</h3><div class="metrics"><div class="metric"><span>ω₀</span><b id="om02">31,623</b></div><div class="metric"><span>c calculé</span><b id="c2">6,325</b></div><div class="metric"><span>ωr</span><b id="wr2">31,572</b></div><div class="metric"><span>Xmax théorique</span><b id="xm2">75,06 mm</b></div></div><div class="charts"><div class="chart"><h4>Déplacement x(t) · mm</h4><canvas id="x2" width="700" height="270"></canvas></div><div class="chart"><h4>Vitesse v(t) · m/s</h4><canvas id="v2" width="700" height="270"></canvas></div><div class="chart wide"><h4>Accélération a(t) · m/s²</h4><canvas id="a2" width="700" height="270"></canvas></div></div><div class="hint" id="read2"></div></div></div>
+<div class="panel" style="margin-top:14px"><h3>Balayage fréquentiel interactif — Activité 2</h3><p class="muted">Choisir ζ puis lancer le balayage. La grille officielle est 10 à 60 rad/s par pas de 5, puis un pas de 0,5 près de la résonance.</p><div class="actions"><button class="btn" id="sweep2">Calculer le balayage</button><button class="btn secondary" id="fine2">Grille fine autour du pic</button></div><div class="chart" style="margin-top:10px"><canvas id="sweepChart2" width="1000" height="300"></canvas></div><div id="sweepInfo2" class="hint"></div><div style="overflow:auto;margin-top:10px"><table id="sweepTable2"><thead><tr><th>ω (rad/s)</th><th>r=ω/ω₀</th><th>X théorique (mm)</th><th>D=X/Xst</th><th>Phase φ (°)</th></tr></thead><tbody></tbody></table></div></div>
+</div>
+<div class="subpage" id="tp2build" style="display:none"><div class="hint"><b>À vous de jouer :</b> construisez ce montage vous-même, bloc par bloc. <button class="btn secondary" onclick="vgoto('sl2')">3.1 Simulink</button> <button class="btn secondary" onclick="vgoto('sm')">3.2 A Mécanique</button> <button class="btn secondary" onclick="vgoto('sr2')">3.2 B Électrique RLC</button></div>
+<div class="panel montage"><div class="montage-head"><div><h3>Montage Simulink visuel — TP2, modèle causal 3.1</h3><p class="muted">Architecture adaptée aux paramètres TP2 : le sommateur calcule F−c·v−k·x, puis le Gain 1/m applique l'accélération.</p></div><span class="tag">m=2,5 · k=2500 · ζ=0,04</span></div>
+<svg class="montage-svg" viewBox="0 0 1100 410" role="img" aria-label="Montage Simulink TP2 avec sommateur, gain 1 sur m, intégrateurs et retours">
+<defs><marker id="arrow2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#718078"/></marker></defs>
+<g class="node" id="tp2d-input"><rect class="block-shape" x="25" y="155" width="100" height="65" rx="7"/><path d="M37 190 C48 145 59 235 71 190 S96 145 112 190" stroke="#ffb347" stroke-width="2" fill="none"/><text x="75" y="244" text-anchor="middle">Sine Wave</text><path class="wire" d="M125 188 H280"/></g>
+<g class="node" id="tp2d-sum"><circle class="sum-shape" cx="325" cy="188" r="43"/><text x="302" y="180">+</text><text x="321" y="145">−</text><text x="321" y="235">−</text><text x="325" y="255" text-anchor="middle">Sum (+ − −)</text><path class="wire" d="M368 188 H435"/></g>
+<g class="node" id="tp2d-gain"><rect class="block-shape" x="435" y="163" width="90" height="50" rx="5"/><text x="480" y="194" text-anchor="middle">Gain 0,4</text><path class="wire" d="M525 188 H585"/></g>
+<g class="node" id="tp2d-integrators"><rect class="block-shape" x="585" y="163" width="72" height="50" rx="5"/><text x="621" y="194" text-anchor="middle">1/s</text><path class="wire" d="M657 188 H750"/><text x="704" y="173" text-anchor="middle">v(t)</text><rect class="block-shape" x="750" y="163" width="72" height="50" rx="5"/><text x="786" y="194" text-anchor="middle">1/s</text><path class="wire" d="M822 188 H930"/><text x="870" y="173" text-anchor="middle">x(t)</text></g>
+<g class="node" id="tp2d-feedback"><path class="wire" d="M930 188 V70 H820"/><path d="M820 49 L775 70 L820 91 Z" class="block-shape"/><text x="802" y="75" text-anchor="middle">k=2500</text><path class="wire" d="M775 70 H325 V145"/><path class="wire" d="M705 188 V305 H575"/><path d="M575 284 L530 305 L575 326 Z" class="block-shape"/><text x="558" y="310" text-anchor="middle">c=6,325</text><path class="wire" d="M530 305 H325 V231"/><text x="705" y="338" text-anchor="middle">Retour amortissement : c·v(t)</text></g>
+<g class="node" id="tp2d-scope"><path class="wire" d="M930 188 V365 H1000 V245"/><rect class="block-shape" x="950" y="210" width="100" height="70" rx="7"/><rect x="966" y="225" width="68" height="35" rx="4" fill="none" stroke="#ffb347" stroke-width="2"/><text x="1000" y="302" text-anchor="middle">Scope x(t)</text></g>
+</svg>
+<div class="montage-controls" id="tp2MontageBtns"><button class="active" data-step="0">1 · Entrée</button><button data-step="1">2 · Sum</button><button data-step="2">3 · Gain 1/m</button><button data-step="3">4 · Intégrateurs</button><button data-step="4">5 · Retours / Scope</button></div><div class="montage-explain" id="tp2MontageExplain"><b>Étape 1 — Force harmonique</b><p>Ajoute Sources → Sine Wave : Amplitude = 15, Frequency = ω (rad/s), Phase = π/2 si le bloc génère sin(ωt+phase), pour obtenir 15 cos(ωt).</p></div>
+<div class="hint">Dans ce schéma, les gains de retour sont c=6,325 N·s/m et k=2500 N/m. Le Gain après Sum vaut 1/m=0,4. Les deux intégrateurs donnent d'abord v(t), puis x(t).</div></div>
+<div class="two"><div class="panel"><h3>TP2 — 3.1 : Simulink causal</h3><div class="steps"><div class="step"><div><b>Créer VOM_TP2.slx</b><p>MATLAB → Simulink → Blank Model.</p></div></div><div class="step"><div><b>Sine Wave</b><p>Amplitude = 15 ; Frequency = ω (rad/s), valeur balayée ; phase = π/2 si le bloc utilise sin(ωt+phase) pour produire cos(ωt).</p></div></div><div class="step"><div><b>Gain 1/m</b><p>Value = 1/2.5 = 0.4.</p></div></div><div class="step"><div><b>Sum</b><p>Sommer F(t) − c·v(t) − k·x(t). Vérifier le signe + pour la force et les deux signes − pour les retours.</p></div></div><div class="step"><div><b>Deux Integrator</b><p>Intégrateur 1 : vitesse ẋ, IC=0. Intégrateur 2 : déplacement x, IC=0.</p></div></div><div class="step"><div><b>Gains d'amortissement et raideur</b><p>Gain c = 2ζ√(km). Pour ζ=0,04 : c≈6,325 N·s/m. Gain k=2500 N/m.</p></div></div><div class="step"><div><b>Scope et solveur</b><p>Scope pour x(t), ẋ(t). Solveur ode45 (Dormand–Prince), Stop time=3 s, Max step size=1e−4 selon le guide.</p></div></div></div><div class="code">F(t) ──► (+) Sum ──► Gain 0.4 ──► ∫ ──► v ──► ∫ ──► x
+             ▲                         │             │
+             └──── (−) c·v ◄── Gain c ─┘             │
+             └──── (−) k·x ◄────────── Gain k ◄──────┘
+Scopes : x(t), v(t)</div></div>
+<div class="panel"><h3>TP2 — 3.2A : Simscape Physical Network mécanique</h3><div class="blocks"><div class="block"><b>Mass</b><small>m = 2,5 kg</small></div><div class="block"><b>Translational Spring</b><small>k = 2500 N/m</small></div><div class="block"><b>Translational Damper</b><small>c = 6,325 N·s/m pour ζ=0,04</small></div><div class="block"><b>Mechanical Translational Reference</b><small>Bâti fixe</small></div><div class="block"><b>Ideal Force Source</b><small>Force harmonique</small></div><div class="block"><b>Simulink-PS Converter</b><small>Commande Simulink vers port physique</small></div><div class="block"><b>Ideal Translational Motion Sensor</b><small>Mesure du déplacement</small></div><div class="block"><b>Solver Configuration</b><small>Obligatoire dans chaque réseau Simscape</small></div></div><div class="steps" style="margin-top:12px"><div class="step"><div><b>Assembler le réseau mécanique</b><p>Mass, Spring et Damper connectés entre le nœud mobile et la référence fixe selon les ports mécaniques du bloc.</p></div></div><div class="step"><div><b>Ajouter la force</b><p>Ideal Force Source reliée mécaniquement au système. Commander son entrée physique avec la chaîne de signal du manuel : Sine Wave → Simulink-PS Converter (le manuel nomme PS-Simulink Converter dans sa ligne, mais le sens physique d'une commande Simulink vers un port physique est Simulink-PS Converter).</p></div></div><div class="step"><div><b>Mesurer x(t)</b><p>Placer Ideal Translational Motion Sensor entre le nœud mobile et la référence. Sa sortie physique passe par PS-Simulink Converter vers Scope.</p></div></div><div class="step"><div><b>Ajouter Solver Configuration</b><p>Le bloc doit être connecté au réseau physique. Ajouter aussi la référence mécanique.</p></div></div></div><div class="hint warn">Correction importante de sens de conversion : Simulink vers port physique = Simulink-PS Converter ; sortie capteur physique vers Scope = PS-Simulink Converter. La ligne du manuel semble inverser le nom pour l'injection.</div></div></div>
+<div class="panel" style="margin-top:14px"><h3>TP2 — 3.2B : Simscape Electrical, circuit RLC dual</h3><div class="two"><div><div class="blocks"><div class="block"><b>AC Voltage Source</b><small>e(t)=15 cos(ωt) V</small></div><div class="block"><b>Resistor</b><small>R=6,325 Ω</small></div><div class="block"><b>Inductor</b><small>L=2,5 H</small></div><div class="block"><b>Capacitor</b><small>C=400 µF</small></div><div class="block"><b>Electrical Reference</b><small>Masse électrique</small></div><div class="block"><b>Current / Voltage Sensor</b><small>Mesures i(t), Uc(t)</small></div></div></div><div class="code">AC Voltage Source → R = 6.325 Ω → L = 2.5 H
+      → Current Sensor → C = 400 µF → retour source
+
+Electrical Reference sur le nœud de référence.
+Current Sensor : en série, mesure i(t).
+Voltage Sensor : en parallèle sur C, mesure Uc(t).
+PS-Simulink Converter → Scope pour chaque mesure.</div></div><div class="hint">Le guide donne L=2,5 H, C=400 µF et R=6,325 Ω pour ζ=0,04. Pour ζ=0,12 ou 0,30, recalculer R selon R=2ζ√(L/C), sauf si le professeur demande de conserver le circuit de référence.</div></div>
+</div>
+<div class="subpage" id="tp2theory" style="display:none"><div class="two"><div class="panel"><h3>Préparation théorique — résultats calculés</h3><div class="code">m = 2.5 kg ; k = 2500 N/m ; F₀ = 15 N
+
+ω₀ = √(k/m) = 31.6228 rad/s
+f₀ = ω₀/(2π) = 5.0329 Hz
+Xst = F₀/k = 0.006 m = 6 mm
+c = 2ζ√(mk)</div><table><thead><tr><th>ζ</th><th>c (N·s/m)</th><th>ωr (rad/s)</th><th>nr (tr/min)</th><th>Dmax</th><th>Xmax (mm)</th><th>Q</th><th>Δω</th></tr></thead><tbody><tr><td>0,04</td><td>6,325</td><td>31,572</td><td>301,49</td><td>12,510</td><td>75,060</td><td>12,50</td><td>2,530</td></tr><tr><td>0,12</td><td>18,974</td><td>31,164</td><td>297,60</td><td>4,197</td><td>25,182</td><td>4,167</td><td>7,589</td></tr><tr><td>0,30</td><td>47,434</td><td>28,636</td><td>273,45</td><td>1,747</td><td>10,483</td><td>1,667</td><td>18,974</td></tr></tbody></table><div class="hint">Valeurs calculées à partir des équations du manuel TP2, arrondies à 3 décimales (ou selon l'unité).</div></div>
+<div class="panel"><h3>Formules indispensables</h3><div class="code">ω₀ = √(k/m) ; f₀ = ω₀/(2π)
+Xst = F₀/k
+c = 2ζ√(km)
+ωr = ω₀√(1 − 2ζ²)
+nr = ωr·60/(2π)
+
+Dmax = 1/[2ζ√(1 − ζ²)]
+Xmax = Xst·Dmax
+Q ≈ 1/(2ζ)
+Δω ≈ 2ζω₀
+τt = 1/(ζω₀)
+
+X(ω) = F₀ / √[(k−mω²)²+(cω)²]
+φ = atan2(cω, k−mω²)</div><p class="muted">Attention : la formule ωr = ω₀√(1−2ζ²) est applicable ici car les trois taux ζ sont inférieurs à 1/√2.</p></div></div>
+<div class="panel" style="margin-top:14px"><h3>Analogie électromécanique — TP2</h3><table><tr><th>Mécanique</th><th>RLC série</th><th>Valeur TP2</th></tr><tr><td>m</td><td>L</td><td>2,5 kg ↔ 2,5 H</td></tr><tr><td>c</td><td>R</td><td>6,325 Ω pour ζ=0,04</td></tr><tr><td>k</td><td>1/C</td><td>C=400 µF</td></tr><tr><td>F(t)</td><td>e(t)</td><td>15 cos(ωt)</td></tr><tr><td>x(t)</td><td>q(t)</td><td>charge électrique</td></tr></table><div class="hint warn">Le manuel indique de comparer Uc(t) au déplacement x(t) « après conversion de l'échelle ». Théoriquement, l'analogie force–tension associe x à q, tandis que Uc=q/C. Donc Uc et x ne sont pas numériquement identiques sans facteur d'échelle ; expliquer cette nuance à l'examen.</div></div></div>
+</section>
+
+<section class="page" id="mont">
+<div class="panel interactive-intro"><h3>Construire un montage</h3><p class="muted">Choisissez un TP et son montage, ajoutez les blocs, reliez les ports et réglez les paramètres. Le contrôle vérifie la structure construite dans cet atelier.</p>
+<div class="mg editor-topbar"><div class="model-picker"><label for="vm">TP / montage à réaliser</label><select id="vm"></select></div></div>
+<p class="muted" id="vd"></p>
+<div class="hint editor-tip"><b>Mode d’emploi :</b> ajoutez les blocs depuis la bibliothèque, reliez les ports de gauche à droite et réglez les paramètres. Pour insérer un bloc, déposez-le directement sur un câble. Sélectionnez un bloc ou un câble puis utilisez « Supprimer la sélection » ou la touche Suppr.</div>
+<div class="editor-layout">
+ <aside class="editor-library"><div class="editor-section-head"><h4>Bibliothèque</h4><span>Blocs disponibles</span></div><div id="vlib"></div></aside>
+ <main class="editor-work"><div class="editor-section-head canvas-head"><div><h4>Espace de travail</h4><span id="vselection">Aucun élément sélectionné</span></div><span class="canvas-hint">Déposer · Relier · Déplacer</span></div>
+  <div class="montage-controls" id="vtools"><button type="button" id="vwire" class="active">↗ Connecter</button><button type="button" id="vzoomout">−</button><button type="button" id="vzoomin">+</button><button type="button" id="vfit">Ajuster</button><button type="button" id="vzoomreset">Vue initiale</button></div>
+  <p class="muted editor-help">Glissez une sortie vers une entrée. Déposez un bloc sur un câble pour l’insérer. Sélectionnez un câble puis une entrée pour créer une branche. Faites glisser le fond pour déplacer la vue ; utilisez la molette pour zoomer.</p>
+  <div class="canvas-viewport" id="vviewport"><svg id="vs" viewBox="0 0 900 440" style="touch-action:none" aria-label="Espace de travail du montage interactif"></svg></div>
+  <div class="canvas-actions"><button class="btn" id="vchk" type="button">✓ Vérifier le montage</button><button class="btn secondary" id="vdel" type="button" disabled>⌫ Supprimer le bloc / câble</button></div>
+  <section class="parameter-panel"><div class="editor-section-head"><h4>Paramètres du bloc</h4><span>Modifiables selon la sélection</span></div><div class="mg" id="vpar"></div></section>
+ </main>
+</div>
+<div class="validation-panel"><div class="editor-section-head"><h4>Validation du montage</h4><span>Contrôle de structure et simulation</span></div><div class="hint" id="vmsg" role="status" aria-live="polite">Ajoutez les blocs, reliez-les, réglez les paramètres, puis lancez la validation.</div></div>
+<p class="muted editor-legend">Code couleur : <b style="color:#b87945">■</b> sources · <b style="color:#58796e">■</b> gains · <b style="color:#5779a3">■</b> intégrateurs · <b style="color:#7b817b">■</b> sommateur · <b style="color:#806a87">■</b> scope · <b style="color:#9f5144">■</b> électrique · <b style="color:#58796e">■</b> mécanique · <b style="color:#8b8b82">■</b> convertisseurs / solveur. Les schémas Simulink sont simulés à partir de vos fils ; ceux de Simscape sont contrôlés bloc par bloc.</p></div>
+<div class="panel" id="vsc" style="display:none;margin-top:14px"><h3>Scope</h3>
+<div class="mg"><div><label>Courbe</label><select id="vv"></select></div><div><label>Durée (s)</label><input id="vT" type="number" value="3" step="0.5"></div><div style="align-self:end"><button class="btn" id="vrun">Relancer</button></div></div>
+<canvas id="cv8" style="width:100%;height:320px;display:block"></canvas><div class="hint" id="vr"></div></div>
+</section>
+<section class="page" id="blocks"><div class="two"><div class="panel"><h3>Simulink — blocs TP1 / TP2</h3><div class="blocks"><div class="block"><b>Sum</b><small>Math Operations · signe + − −</small></div><div class="block"><b>Gain</b><small>Math Operations · 1/m, c, k</small></div><div class="block"><b>Integrator</b><small>Continuous · vitesse puis déplacement</small></div><div class="block"><b>Sine Wave</b><small>Sources · amplitude, pulsation, phase</small></div><div class="block"><b>Constant</b><small>Sources · force nulle régime libre</small></div><div class="block"><b>Scope</b><small>Sinks · affichage des signaux</small></div><div class="block"><b>Mux</b><small>Signal Routing · regrouper signaux</small></div><div class="block"><b>To Workspace</b><small>Sinks · exporter les résultats</small></div></div></div><div class="panel"><h3>Simscape — blocs TP2 3.2</h3><div class="blocks"><div class="block"><b>Mass</b><small>Mechanical / Translational</small></div><div class="block"><b>Translational Spring</b><small>Raideur k</small></div><div class="block"><b>Translational Damper</b><small>Amortissement c</small></div><div class="block"><b>Mechanical Translational Reference</b><small>Bâti fixe</small></div><div class="block"><b>Ideal Force Source</b><small>Force imposée</small></div><div class="block"><b>Ideal Translational Motion Sensor</b><small>Déplacement et vitesse</small></div><div class="block"><b>Simulink-PS Converter</b><small>Commande Simulink vers réseau physique</small></div><div class="block"><b>PS-Simulink Converter</b><small>Mesure physique vers Simulink</small></div><div class="block"><b>Solver Configuration</b><small>Obligatoire par réseau physique</small></div></div></div></div></section>
+</main><footer><div><strong>Vibrations & Ondes</strong> · Modélisation, oscillations et résonance.</div><div class="footer-credit">Developed with care by <strong><a href="https://portfolio-five-lovat-zf59t4llqk.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit AUREN Agency website">AUREN Agency</a></strong>.</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+let lastA1=[],lastA2=[],lastSweep2=[];
+function integrate(m,c,k,F,x0,v0,T,dt=.0005){let n=Math.max(2,Math.ceil(T/dt));dt=T/n;let x=x0,v=v0,t=0,A=[];const acc=(x,v,t)=>(F(t)-c*v-k*x)/m;for(let i=0;i<=n;i++){let a=acc(x,v,t);A.push({t,x,v,a,f:F(t)});let k1x=v,k1v=a,k2x=v+dt*k1v/2,k2v=acc(x+dt*k1x/2,v+dt*k1v/2,t+dt/2),k3x=v+dt*k2v/2,k3v=acc(x+dt*k2x/2,v+dt*k2v/2,t+dt/2),k4x=v+dt*k3v,k4v=acc(x+dt*k3x,v+dt*k3v,t+dt);x+=dt*(k1x+2*k2x+2*k3x+k4x)/6;v+=dt*(k1v+2*k2v+2*k3v+k4v)/6;t+=dt}return A}
+function plot(id,A,key,scale=1){let cv=$(id),g=cv.getContext('2d'),W=cv.width,H=cv.height,p={l:58,r:12,t:12,b:30},pw=W-p.l-p.r,ph=H-p.t-p.b,vals=A.map(o=>o[key]*scale),lo=Math.min(...vals),hi=Math.max(...vals);if(!isFinite(lo)||lo===hi){lo=-1;hi=1}let pad=(hi-lo)*.12;lo-=pad;hi+=pad;g.fillStyle='#fffefa';g.fillRect(0,0,W,H);g.strokeStyle='#e4e1d9';g.fillStyle='#68716d';g.font='12px system-ui';for(let j=0;j<=4;j++){let y=p.t+j*ph/4;g.beginPath();g.moveTo(p.l,y);g.lineTo(W-p.r,y);g.stroke();g.fillText((hi-j*(hi-lo)/4).toPrecision(3),3,y+4)}for(let j=0;j<=4;j++){let xx=p.l+j*pw/4;g.beginPath();g.moveTo(xx,p.t);g.lineTo(xx,H-p.b);g.stroke();g.fillText((A[A.length-1].t*j/4).toFixed(2),xx-10,H-9)}g.strokeStyle='#a4513f';g.lineWidth=2.3;g.beginPath();A.forEach((o,i)=>{let xx=p.l+o.t/A[A.length-1].t*pw,y=p.t+(hi-o[key]*scale)/(hi-lo)*ph;i?g.lineTo(xx,y):g.moveTo(xx,y)});g.stroke()}
+function outputs1(){[['t1m','t1mo',' kg'],['t1k','t1ko',' N/m'],['t1c','t1co',' N·s/m'],['t1x0','t1xo',' m'],['t1v0','t1vo',' m/s'],['t1f0','t1fo',' N'],['t1w','t1wo',' rad/s'],['t1dur','t1to',' s']].forEach(([a,b,u])=>$(b).textContent=(+$(a).value).toFixed(3)+u)}
+function sim1(){let m=+$('t1m').value,k=+$('t1k').value,c=+$('t1c').value,F0=+$('t1f0').value,w=+$('t1w').value,T=+$('t1dur').value,A=integrate(m,c,k,t=>F0*Math.cos(w*t),+$('t1x0').value,+$('t1v0').value,T);lastA1=A;plot('t1x',A,'x');plot('t1v',A,'v');plot('t1a',A,'a');plot('t1f',A,'f');let w0=Math.sqrt(k/m),cc=2*Math.sqrt(m*k),z=c/cc;$('t1omega0').textContent=w0.toFixed(3);$('t1zeta').textContent=z.toFixed(3);$('t1period').textContent=(2*Math.PI/w0).toFixed(4)+' s';$('t1cc').textContent=cc.toFixed(3);$('t1regime').textContent=z===0?'Non amorti : oscillations persistantes.':z<1?'Sous-amorti : oscillations décroissantes.':Math.abs(z-1)<1e-6?'Critique : retour le plus rapide sans oscillation.':'Sur-amorti : retour sans oscillation, plus lent.';$('t1readout').textContent='xmax = '+Math.max(...A.map(o=>o.x)).toFixed(6)+' m ; xmin = '+Math.min(...A.map(o=>o.x)).toFixed(6)+' m ; max |a| = '+Math.max(...A.map(o=>Math.abs(o.a))).toFixed(5)+' m/s².'}
+function preset1(){let c=$('t1case').value,vals={free:[0,0,8,5],under:[6,0,8,2.5],critical:[20,0,8,5],over:[40,0,8,5],forced:[4,5,8,5]}[c];$('t1m').value=1;$('t1k').value=100;$('t1c').value=vals[0];$('t1f0').value=vals[1];$('t1w').value=vals[2];$('t1dur').value=vals[3];$('t1x0').value=c==='forced'?0:.02;$('t1v0').value=0;outputs1();sim1()}
+$('t1case').onchange=preset1;$('t1run').onclick=sim1;$('t1reset').onclick=preset1;['t1m','t1k','t1c','t1x0','t1v0','t1f0','t1w','t1dur'].forEach(id=>$(id).oninput=outputs1);
+function freqAmp(F,m,c,k,w){return F/Math.sqrt((k-m*w*w)**2+(c*w)**2)}
+function drawXY(id,pts,xkey,ykey){let cv=$(id),g=cv.getContext('2d'),W=cv.width,H=cv.height,p={l:65,r:18,t:15,b:35},xs=pts.map(o=>o[xkey]),ys=pts.map(o=>o[ykey]),xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=0,ymax=Math.max(...ys)*1.12,pw=W-p.l-p.r,ph=H-p.t-p.b;g.fillStyle='#fffefa';g.fillRect(0,0,W,H);g.strokeStyle='#e4e1d9';g.fillStyle='#68716d';g.font='12px system-ui';for(let j=0;j<=4;j++){let y=p.t+j*ph/4;g.beginPath();g.moveTo(p.l,y);g.lineTo(W-p.r,y);g.stroke();g.fillText((ymax-j*ymax/4).toFixed(1),8,y+4)}for(let j=0;j<=5;j++){let x=p.l+j*pw/5;g.beginPath();g.moveTo(x,p.t);g.lineTo(x,H-p.b);g.stroke();g.fillText((xmin+j*(xmax-xmin)/5).toFixed(1),x-10,H-10)}g.strokeStyle='#a4513f';g.lineWidth=2.5;g.beginPath();pts.forEach((o,i)=>{let x=p.l+(o[xkey]-xmin)/(xmax-xmin)*pw,y=p.t+(ymax-o[ykey])/ymax*ph;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()}
+function sweep1(){let pts=[];for(let w=2;w<=20.001;w+=2)pts.push({w,X:freqAmp(5,1,4,100,w)*1000});drawXY('t1sweep',pts,'w','X');let peak=pts.reduce((a,b)=>a.X>b.X?a:b);$('t1sweepinfo').textContent='Sur la grille demandée (pas 2 rad/s), maximum échantillonné à ω='+peak.w+' rad/s, X='+peak.X.toFixed(3)+' mm. Le pic continu théorique est proche de ωr='+((10*Math.sqrt(1-2*(4/20)**2))).toFixed(3)+' rad/s.'}
+function calcTP2(){let m=+$('m2').value,k=+$('k2').value,F=+$('f2').value,z=+$('zsel').value,w=+$('w2').value,T=+$('dur2').value,x0=+$('x02').value,v0=+$('v02').value,c=2*z*Math.sqrt(m*k),w0=Math.sqrt(k/m),wr=w0*Math.sqrt(Math.max(0,1-2*z*z)),Xst=F/k,D=1/(2*z*Math.sqrt(1-z*z)),Xmax=Xst*D*1000;let A=integrate(m,c,k,t=>F*Math.cos(w*t),x0,v0,T,.00025);lastA2=A;plot('x2',A,'x',1000);plot('v2',A,'v');plot('a2',A,'a');$('om02').textContent=w0.toFixed(3);$('c2').textContent=c.toFixed(3);$('wr2').textContent=wr.toFixed(3);$('xm2').textContent=Xmax.toFixed(2)+' mm';$('status2').textContent='ζ='+z.toFixed(2)+' ; c calculé à partir de c=2ζ√(mk).';$('read2').textContent='Réponse simulée sur '+T+' s avec ω='+w.toFixed(2)+' rad/s. Déplacement maximum numérique : '+(Math.max(...A.map(o=>o.x))*1000).toFixed(3)+' mm. Amplitude harmonique théorique à cette pulsation : '+(freqAmp(F,m,c,k,w)*1000).toFixed(3)+' mm.'}
+function resetTP2(){$('m2').value=2.5;$('k2').value=2500;$('f2').value=15;$('zsel').value='.04';$('w2').value=31.62;$('dur2').value=2.5;$('x02').value=0;$('v02').value=0;calcTP2()}
+$('run2').onclick=calcTP2;$('reset2').onclick=resetTP2;['m2','k2','f2','zsel','w2','dur2','x02','v02'].forEach(id=>$(id).onchange=calcTP2);
+function sweepTP2(fine=false){let m=+$('m2').value,k=+$('k2').value,F=+$('f2').value,z=+$('zsel').value,c=2*z*Math.sqrt(m*k),w0=Math.sqrt(k/m),wr=w0*Math.sqrt(1-2*z*z),ws=[];for(let w=10;w<=60.001;w+=5)ws.push(w);if(fine)for(let w=Math.max(10,wr-3);w<=Math.min(60,wr+3)+.001;w+=.5)ws.push(+w.toFixed(2));ws=[...new Set(ws)].sort((a,b)=>a-b);let pts=ws.map(w=>({w,X:freqAmp(F,m,c,k,w)*1000,D:freqAmp(F,m,c,k,w)/(F/k),phi:Math.atan2(c*w,k-m*w*w)*180/Math.PI,r:w/w0}));lastSweep2=pts;drawXY('sweepChart2',pts,'w','X');let peak=pts.reduce((a,b)=>a.X>b.X?a:b);$('sweepInfo2').textContent='Pic théorique continu : ωr='+wr.toFixed(3)+' rad/s ; grille '+(fine?'affinée':'officielle')+' : maximum relevé à '+peak.w.toFixed(2)+' rad/s, X='+peak.X.toFixed(3)+' mm. Théorie Xmax='+((F/k)/(2*z*Math.sqrt(1-z*z))*1000).toFixed(3)+' mm.';let tb=$('sweepTable2').querySelector('tbody');tb.innerHTML='';pts.forEach(p=>{let tr=document.createElement('tr');[p.w.toFixed(2),p.r.toFixed(3),p.X.toFixed(3),p.D.toFixed(3),p.phi.toFixed(2)].forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});tb.appendChild(tr)})}
+$('sweep2').onclick=()=>sweepTP2(false);$('fine2').onclick=()=>sweepTP2(true);
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.page).classList.add('active')});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{let p=b.closest('.page');p.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));p.querySelectorAll('.subpage').forEach(x=>{x.style.display='none';x.classList.remove('active')});b.classList.add('active');$(b.dataset.sub).style.display='block';$(b.dataset.sub).classList.add('active')});
+
+const tp1MontageText=[
+['Étape 1 — Entrée harmonique','Ajoute Sources → Sine Wave. Pour le TP1 forcé : Amplitude = 5, Frequency = 8 rad/s, Phase = π/2. Ajoute le Gain 1/m = 1 (car m=1 kg), puis relie-le à l’entrée + du Sum.'],
+['Étape 2 — Sommateur','Ajoute Math Operations → Sum. Dans List of signs, écris +--. L’entrée positive reçoit la force ; les deux entrées négatives reçoivent les retours d’amortissement et de raideur.'],
+['Étape 3 — Deux intégrateurs','Ajoute deux blocs Continuous → Integrator en série. Le premier donne v(t)=ẋ(t), avec IC=0. Le deuxième donne x(t), avec IC=0 pour le cas forcé du TP1 (ou IC=0,02 m pour le cas libre de départ).'],
+['Étape 4 — Retours de c et k','Depuis v(t), crée une branche vers un Gain c=4 et connecte sa sortie à une entrée − du Sum. Depuis x(t), crée une branche vers Gain k=100 et connecte sa sortie à l’autre entrée −.'],
+['Étape 5 — Scope et vérification','Connecte x(t) au Scope. Pour comparer l’entrée et la sortie comme sur le schéma fourni, branche aussi F(t) au Scope (utilise un Mux si nécessaire). Vérifie les flèches et les signes avant Run.']];
+const tp2MontageText=[
+['Étape 1 — Entrée harmonique','Ajoute Sources → Sine Wave : Amplitude=15, Frequency=ω (rad/s), Phase=π/2 pour obtenir 15 cos(ωt) avec la convention sin(ωt+phase).'],
+['Étape 2 — Sommateur','Ajoute Math Operations → Sum et règle List of signs sur +--. Les entrées sont F(t), −c·v(t) et −k·x(t).'],
+['Étape 3 — Gain 1/m','Place un bloc Gain juste après Sum. Sa valeur est 1/m=1/2,5=0,4. Sa sortie représente l’accélération ẍ(t).'],
+['Étape 4 — Intégrateurs','Ajoute deux Integrator en série après le Gain 0,4. Le premier produit v(t), IC=0 ; le second produit x(t), IC=0.'],
+['Étape 5 — Retours et Scope','Branche v(t) vers Gain c=6,325 puis vers une entrée négative du Sum. Branche x(t) vers Gain k=2500 puis vers l’autre entrée négative. Connecte x(t) et éventuellement v(t) au Scope.']];
+function setupMontage(prefix,texts,ids){let buttons=$(prefix+'MontageBtns');if(!buttons)return;let target=$(prefix+'MontageExplain');function select(i){buttons.querySelectorAll('button').forEach(b=>b.classList.toggle('active',+b.dataset.step===i));ids.forEach((id,j)=>{let el=$(id);if(el)el.classList.toggle('focus',j===i)});target.innerHTML='<b>'+texts[i][0]+'</b><p>'+texts[i][1]+'</p>';}buttons.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>select(+b.dataset.step)));select(0)}
+setupMontage('tp1',tp1MontageText,['tp1d-input','tp1d-sum','tp1d-integrators','tp1d-feedback','tp1d-scope']);
+setupMontage('tp2',tp2MontageText,['tp2d-input','tp2d-sum','tp2d-gain','tp2d-integrators','tp2d-feedback']);
+
+outputs1();sim1();sweep1();calcTP2();sweepTP2(false);
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),n=id=>parseFloat($(id).value);
+function sim(m,c,k,F,x0,v0,dt,N){
+ const x=new Float64Array(N+1),v=new Float64Array(N+1);let X=x0,V=v0;
+ const f=(t,X,V)=>(F(t)-c*V-k*X)/m;
+ for(let i=0;i<=N;i++){x[i]=X;v[i]=V;if(i==N)break;const t=i*dt,h=dt/2;
+  const a1=f(t,X,V),b2=V+h*a1,a2=f(t+h,X+h*V,b2),b3=V+h*a2,a3=f(t+h,X+h*b2,b3),b4=V+dt*a3,a4=f(t+dt,X+dt*b3,b4);
+  X+=dt/6*(V+2*b2+2*b3+b4);V+=dt/6*(a1+2*a2+2*a3+a4);}
+ return{x,v,dt};
+}
+function peaks(x,dt){const p=[];for(let i=1;i<x.length-1;i++)if(x[i]>0&&x[i]>x[i-1]&&x[i]>=x[i+1]){const d=(x[i-1]-x[i+1])/(2*(x[i-1]-2*x[i]+x[i+1]));p.push({t:(i+d)*dt,a:x[i]-0.25*(x[i-1]-x[i+1])*d})}return p}
+function steady(m,c,k,F0,w){
+ const z=c/(2*Math.sqrt(m*k)),tr=z>0?Math.min(60,14/(z*Math.sqrt(k/m))):30,Tp=2*Math.PI/w,Np=Math.max(1,Math.floor(3/Tp)),Tw=Np*Tp,nw=Math.ceil(Tw/0.0005),dt=Tw/nw,nr=Math.ceil(tr/dt);
+ const s=sim(m,c,k,t=>F0*Math.cos(w*t),0,0,dt,nr+nw);let a=0,b=0;
+ for(let i=nr;i<nr+nw;i++){const t=i*dt;a+=s.x[i]*Math.cos(w*t);b+=s.x[i]*Math.sin(w*t)}
+ a*=2*dt/Tw;b*=2*dt/Tw;return{X:Math.hypot(a,b),phi:Math.atan2(b,a)};
+}
+function ticks(a,b){const s=(b-a)/6||1,p=10**Math.floor(Math.log10(s)),f=s/p,st=(f<1.5?1:f<3?2:f<7?5:10)*p,r=[];for(let v=Math.ceil(a/st)*st;v<=b+st*1e-6;v+=st)r.push(+v.toPrecision(10));return r}
+function plot(cv,S,xl,yl,title){
+ const d=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*d;cv.height=H*d;const g=cv.getContext('2d');g.scale(d,d);
+ const cs=getComputedStyle(document.body),fg=cs.getPropertyValue('--fg'),bd=cs.getPropertyValue('--bd'),mu=cs.getPropertyValue('--mut');
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;S.forEach(s=>{s.x.forEach(v=>{x0=Math.min(x0,v);x1=Math.max(x1,v)});s.y.forEach(v=>{y0=Math.min(y0,v);y1=Math.max(y1,v)})});
+ if(y0==y1){y0-=1;y1+=1}const pd=(y1-y0)*.08;y0-=pd;y1+=pd;
+ const L=58,R=12,Tp=26,B=36,X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-(v-y0)/(y1-y0)*(H-B-Tp);
+ g.font='11px system-ui';g.lineWidth=1;
+ ticks(x0,x1).forEach(v=>{g.strokeStyle=bd;g.beginPath();g.moveTo(X(v),Tp);g.lineTo(X(v),H-B);g.stroke();g.fillStyle=mu;g.textAlign='center';g.fillText(v,X(v),H-B+14)});
+ ticks(y0,y1).forEach(v=>{g.strokeStyle=bd;g.beginPath();g.moveTo(L,Y(v));g.lineTo(W-R,Y(v));g.stroke();g.fillStyle=mu;g.textAlign='right';g.fillText(+v.toPrecision(4),L-5,Y(v)+4)});
+ g.fillStyle=fg;g.textAlign='center';g.fillText(xl,(L+W-R)/2,H-6);g.textAlign='left';g.fillText(yl,4,14);if(title){g.textAlign='right';g.fillText(title,W-R,14)}
+ let lx=L+6;
+ S.forEach(s=>{g.strokeStyle=g.fillStyle=s.c;g.lineWidth=s.w||1.8;g.setLineDash(s.dash||[]);
+  if(s.pts){s.x.forEach((v,i)=>{g.beginPath();g.arc(X(v),Y(s.y[i]),3.2,0,7);g.fill()})}else{g.beginPath();s.x.forEach((v,i)=>i?g.lineTo(X(v),Y(s.y[i])):g.moveTo(X(v),Y(s.y[i])));g.stroke()}
+  g.setLineDash([]);g.fillRect(lx,Tp+4,14,3);g.fillStyle=fg;g.textAlign='left';g.fillText(s.n,lx+18,Tp+10);lx+=g.measureText(s.n).width+40});
+}
+const col={a:'#ffb347',b:'#5eead4',c:'#c4a1ff',d:'#fb7185'};
+const tv=(N,dt)=>Array.from({length:N+1},(_,i)=>i*dt);
+const f4=v=>isFinite(v)?(+v.toPrecision(4)).toString():'–';
+
+const pv=s=>{s=(s??'').toString().replace(/,/g,'.').replace(/\s/g,'');return s&&/^[0-9eE+\-*/.()]+$/.test(s)?Function('return('+s+')')():NaN};
+const PS=[['Sc','Scope',[]]],NAMES={};
+const ELB=(src)=>[['V',src[0],src[1]],['L','Inductor',[['L','L (H)',src[2]]]],['R','Resistor',[['R','R (Ω)',src[3]]]],['C','Capacitor',[['C','C (F)',src[4]],['v0','Tension initiale V_C0 (V)',src[5]]]],['E','Electrical Reference',[]],['Sv','Voltage Sensor',[]],['Si','Current Sensor',[]],['P1','PS-Simulink Converter (tension)',[]],['P2','PS-Simulink Converter1 (courant)',[]],['Sc','Scope',[]],['Sol','Solver Configuration',[]]];
+const ELL=[['V','Si'],['Si','L'],['L','R'],['R','C'],['C','E'],['V','E'],['Sol','E'],['Sv','C'],['Sv','E'],['Sv','P1'],['P1','Sc'],['Si','P2'],['P2','Sc']];
+const ELD=['Ideal Force Source','Mass','Diode','Step'];
+const MD={
+ sl:{t:'TP1 : Simulink, oscillateur du 2ᵉ ordre',T:2.5,ty:'m',d:"Reconstituez x'' = [F − c·x' − k·x]/m avec m=1, k=100, x(0)=0.02 (c au choix : 0, 6, 20, 40 ; F₀=0 en libre).",
+  b:[['F','Constant / Sine Wave (F)',[['F0','Amplitude F₀ (N)','any'],['w','ω (rad/s)','any']]],['S','Sum',[['sg','Liste de signes (une seule +, ex. |+--)','sig']]],['G1','Gain 1/m',[['g1','Gain',1]]],['I1','Integrator 1 (vitesse x\')',[['ic1','Condition initiale',0]]],['I2','Integrator 2 (position x)',[['ic2','Condition initiale',0.02]]],['Gc','Gain c',[['gc','Gain c','any']]],['Gk','Gain k',[['gk','Gain k',100]]],['Sc','Scope',[]]],
+  x:['Derivative','Step','Transfer Fcn','Display'],l:[['F','S'],['S','G1'],['G1','I1'],['I1','I2'],['I2','Sc'],['I1','Gc'],['Gc','S'],['I2','Gk'],['Gk','S']]},
+ sr:{t:'TP1 : Simscape Electrical, RLC série (2.2)',T:2.5,ty:'e',d:'RLC série L=1 H, R=6 Ω, C=0.01 F, V_C0=2 V. Source AC ; amplitude nulle pour l’essai libre ou valeurs de l’énoncé pour le régime forcé.',b:ELB([['DC Voltage Source',[['u','Tension (V)',0]]],0,1,6,0.01,2].reduce((a,_,i,r)=>i?a:[r[0][0],r[0][1],r[1]===0?1:1,6,0.01,2],0)),x:ELD,l:ELL},
+ sm:{t:'TP2 3.2 A : Simscape physique, mécanique',T:3,ty:'m',d:'Mass 2.5 kg, ressort 2500 N/m, amortisseur 6.325 N·s/m, force 15·cos(ωt), mesure de x(t).',
+  b:[['M','Mass',[['m','Masse (kg)',2.5]]],['Sp','Translational Spring',[['k','Raideur k (N/m)',2500]]],['Da','Translational Damper',[['c','Coefficient c (N·s/m)',6.325]]],['Rf','Mechanical Translational Reference',[]],['Fs','Ideal Force Source',[]],['Sw','Sine Wave',[['F0','Amplitude (N)',15],['w','ω (rad/s)',31.62]]],['Sp1','Simulink-PS Converter',[]],['Ms','Ideal Translational Motion Sensor',[]],['Ps','PS-Simulink Converter',[]],['Sc','Scope',[]],['Sol','Solver Configuration',[]]],
+  x:['Rotational Spring','Ideal Torque Source','Electrical Reference','Capacitor'],l:[['Sw','Sp1'],['Sp1','Fs'],['Fs','M'],['Fs','Rf'],['Sp','M'],['Sp','Rf'],['Da','M'],['Da','Rf'],['Ms','M'],['Ms','Rf'],['Ms','Ps'],['Ps','Sc'],['Sol','Rf']]}};
+MD.sr.b=ELB(["AC Voltage Source",[['u','Amplitude (V)',0],['w','ω (rad/s)',8]],1,6,0.01,2]);
+MD.sr2=Object.assign({},MD.sr,{t:'TP2 3.2 B : Simscape Electrical, RLC dual (L=2.5 H, C=400 µF)',T:3,d:'Circuit RLC série dual du TP2 : e(t)=15·cos(ωt) V, R=6.325 Ω (ζ=0.04), L=2.5 H, C=400 µF, V_C0=0. Mesures de i(t) et U_C(t).',b:ELB(["AC Voltage Source",[['u','Amplitude (V)',15],['w','ω (rad/s)',31.62]],2.5,6.325,0.0004,0])});
+let cur='sl',pl={},lk=[],vl={};
+const bn=(M,i)=>(M.b.find(b=>b[0]==i)||[0,M.x[i]||i])[1],lkey=(a,b)=>[a,b].sort().join('|');
+const idsOf=M=>M.b.map(b=>b[0]).concat(M.x.map((_,i)=>i));
+let BI={T:'bT',v:'bv',cv:'cv5',r:'br'};function brun(){const M=MD[cur],g=k=>pv(vl[k]),el=M.ty=='e';let m,c,k,x0=0,v0=0,F0=0,w=0;
+ if(cur[1]=='l'){m=1/g('g1');k=g('gk');c=g('gc');x0=g('ic2');v0=g('ic1');F0=g('F0');w=g('w')}
+ else if(el){m=g('L');c=g('R');k=1/g('C');x0=g('C')*g('v0');F0=g('u');w=g('w')||0}
+ else{m=g('m');k=g('k');c=g('c');F0=g('F0');w=g('w')}
+ const T=n(BI.T),dt=.0005,N=Math.round(T/dt),F=t=>F0*Math.cos(w*t),s=sim(m,c,k,F,x0,v0,dt,N),t=tv(N,dt),C=el?1/k:1,v=$(BI.v).value;let S,yl;
+ if(v=='x'){S=[{x:t,y:Array.from(s.x,q=>q/C),c:col.a,n:el?'u_C(t)':'x(t)'}];yl=el?'V':'m'}
+ else if(v=='v'){S=[{x:t,y:Array.from(s.v),c:col.b,n:el?'i(t)':"x'(t)"}];yl=el?'A':'m/s'}
+ else if(v=='q'){S=[{x:t,y:Array.from(s.x),c:col.c,n:'q(t)'}];yl='C'}
+ else if(v=='a'){S=[{x:t,y:Array.from(s.x,(q,i)=>(F(t[i])-c*s.v[i]-k*q)/m),c:col.d,n:"x''(t)"}];yl='m/s²'}
+ else if(v=='e'){const Ep=Array.from(s.x,q=>.5*k*q*q),Ec=Array.from(s.v,q=>.5*m*q*q);S=[{x:t,y:Ep.map((q,i)=>q+Ec[i]),c:col.a,n:'E totale'},{x:t,y:Ep,c:col.b,n:el?'½q²/C':'½kx²',w:1},{x:t,y:Ec,c:col.c,n:el?'½Li²':'½mv²',w:1}];yl='J'}
+ else{S=[{x:Array.from(s.x),y:Array.from(s.v),c:col.c,n:'portrait'}];yl=el?'i (A)':"x' (m/s)"}
+ plot($(BI.cv),S,v=='p'?(el?'q (C)':'x (m)'):'t (s)',yl);
+ const w0=Math.sqrt(k/m),z=c/(2*Math.sqrt(m*k));let h=`ω₀ = <b>${f4(w0)}</b> rad/s, T₀ = <b>${f4(2*Math.PI/w0)}</b> s, ζ = <b>${f4(z)}</b>.`;
+ if(F0>0&&w>0){const r=steady(m,c,k,F0,w);h+=el?` Régime permanent : U_C max = <b>${f4(r.X/C)}</b> V, q max = <b>${f4(r.X)}</b> C, φ = <b>${f4(r.phi*180/Math.PI)}</b>°.`:` Régime permanent : X = <b>${f4(r.X*1000)}</b> mm, φ = <b>${f4(r.phi*180/Math.PI)}</b>°.`}
+ $(BI.r).innerHTML=h}
+MD.sl2=Object.assign({},MD.sl,{t:'TP2 3.1 : Simulink causal (m=2.5, k=2500)',T:3,d:'Même schéma avec m=2.5 kg (gain 1/m = 0.4), k=2500, c=6.325, F=15·cos(ωt), conditions initiales nulles.',b:MD.sl.b.map(([i,q,ps])=>[i,q,ps.map(p=>{const o={g1:.4,gk:2500,ic2:0,gc:6.325,F0:15,w:31.62}[p[0]];return o==null?p:[p[0],p[1],o]})])});
+MD.slf=Object.assign({},MD.sl,{t:'TP1 : Simulink, réponse forcée',d:'Réponse forcée TP1 : F(t)=5 cos(8t), m=1 kg, c=4 N·s/m, k=100 N/m et conditions initiales nulles.',b:MD.sl.b.map(([i,q,ps])=>[i,q,ps.map(p=>{const d={F0:5,w:8,g1:1,ic1:0,ic2:0,gc:4,gk:100}[p[0]];return d===undefined?p:[p[0],p[1],d]})])});
+const VM={sl:MD.sl,slf:MD.slf,sl2:MD.sl2,sm:MD.sm,sr:MD.sr,sr2:MD.sr2},BW=130,gm=()=>vcur[1]=='l';
+let vcur='sl',vb={},vw=[],vp={},vcustom={},vcustomParams={},vsel=null,vpd=null,vdr=null,vpan=null,vwireMode=true,vzoom=1,vview={x:0,y:0},vlibDrag=null;
+const kc=n=>/Inductor|Resistor|Capacitor|Voltage|Current|Electrical/.test(n)?'#9a4938':/Mass|Spring|Damper|Mechanical|Force|Motion/.test(n)?'#526b63':/Constant|Sine|Step/.test(n)?'#a66b3f':/Gain/.test(n)?'#47735b':/Integrator/.test(n)?'#526b8a':/^Sum/.test(n)?'#59645e':/Scope/.test(n)?'#806a87':'#68736c';
+const vn=i=>{const M=VM[vcur];return vcustom[i]||((M.b.find(b=>b[0]==i)||[0,M.x[+String(i).slice(1)]])[1])};
+const vkind=i=>{const name=vn(i);if(i==='S'||/^Sum$/.test(name))return'sum';if(i==='F'||/Constant|Sine Wave|Step/.test(name))return'source';if(i==='Sc'||/^Scope$/.test(name)||/^(Display|To Workspace)$/.test(name))return'scope';if(/Integrator/.test(name))return'integrator';if(/Gain/.test(name))return'gain';if(/Transfer Fcn/.test(name))return'transfer';if(/Mux|Demux/.test(name))return'router';if(/Mass|Spring|Damper|Source|Sensor|Reference|Inductor|Resistor|Capacitor|Solver|Converter/.test(name))return'physical';return'generic'};
+const PT=i=>{if(!gm())return[1,1];const k=vkind(i);if(i==='F')return[0,1];if(i==='S'||k==='sum')return[Math.max(1,Math.min(6,(vp.sg||'+--').replace('|','').length)),1];if(i==='Sc'||k==='scope')return[1,0];if(k==='source')return[0,1];if(k==='router')return[/Demux/.test(vn(i))?1:2,/Mux/.test(vn(i))?1:2];return[1,1]};
+const wr=s=>{const l=[''];s.split(' ').forEach(x=>{const c=l[l.length-1];if(c&&(c+' '+x).length>17)l.push(x);else l[l.length-1]=(c+' '+x).trim()});return l};
+const bh=i=>Math.max(62,PT(i)[0]*19+24,PT(i)[1]*19+24,15*wr(vn(i)).length+28);
+const vlabel=i=>{const n=vn(i);if(i==='S'||vkind(i)==='sum')return'Sum';if(i==='I1'||i==='I2'||vkind(i)==='integrator')return'Integrator';if(['G1','Gc','Gk'].includes(i)||vkind(i)==='gain')return'Gain';if(i==='Sc'||vkind(i)==='scope')return'Scope';if(i==='F')return'Constant / Sine Wave';if(/Sine Wave/.test(n))return'Sine Wave';if(/Constant/.test(n))return'Constant';if(/Transfer Fcn/.test(n))return'Transfer Fcn';return n};
+const pos=(i,d,p)=>{const[a,b]=PT(i),k=d=='i'?a:b;return[vb[i].x+(d=='i'?0:BW),vb[i].y+24+(p+.5)*(bh(i)-32)/Math.max(1,k)]};
+const vmsg=s=>$('vmsg').innerHTML=s;
+function vviewBox(){const el=$('vviewport'),w=Math.max(320,el.clientWidth||900),h=Math.max(260,el.clientHeight||440);return `${vview.x} ${vview.y} ${w/vzoom} ${h/vzoom}`}
+function route(w){
+ const A=pos(w.a,w.ad,w.ap),B=pos(w.b,w.bd,w.bp);
+ // Route wires through free corridors. Blocks are treated as obstacles, so
+ // a cable never visually disappears underneath an unrelated block.
+ const pad=15, obstacles=Object.keys(vb).filter(i=>i!==w.a&&i!==w.b).map(i=>({
+  l:vb[i].x-pad,r:vb[i].x+BW+pad,t:vb[i].y-pad,b:vb[i].y+bh(i)+pad
+ }));
+ const xs=[A[0],B[0]],ys=[A[1],B[1]];
+ obstacles.forEach(o=>{xs.push(o.l,o.r);ys.push(o.t,o.b)});
+ const uniq=a=>[...new Set(a)].sort((x,y)=>x-y),X=uniq(xs),Y=uniq(ys);
+ const inside=(x,y)=>obstacles.some(o=>x>o.l&&x<o.r&&y>o.t&&y<o.b);
+ const clear=(x1,y1,x2,y2)=>{
+  if(x1!==x2&&y1!==y2)return false;
+  return !obstacles.some(o=>{
+   if(x1===x2)return x1>o.l&&x1<o.r&&Math.max(Math.min(y1,y2),o.t)<Math.min(Math.max(y1,y2),o.b);
+   return y1>o.t&&y1<o.b&&Math.max(Math.min(x1,x2),o.l)<Math.min(Math.max(x1,x2),o.r);
+  });
+ };
+ const key=(x,y)=>x+','+y, nodes=new Map();
+ X.forEach(x=>Y.forEach(y=>{if(!inside(x,y)||((x===A[0]&&y===A[1])||(x===B[0]&&y===B[1])))nodes.set(key(x,y),{x,y})}));
+ const start=key(A[0],A[1]),end=key(B[0],B[1]);
+ nodes.set(start,{x:A[0],y:A[1]});nodes.set(end,{x:B[0],y:B[1]});
+ const adj=new Map([...nodes.keys()].map(k=>[k,[]]));
+ // Connect adjacent visible grid points only; this keeps every segment orthogonal.
+ for(const x of X){const row=Y.filter(y=>nodes.has(key(x,y))).sort((a,b)=>a-b);for(let j=1;j<row.length;j++){const y1=row[j-1],y2=row[j];if(clear(x,y1,x,y2)){const a=key(x,y1),b=key(x,y2),c=Math.abs(y2-y1);adj.get(a)?.push([b,c]);adj.get(b)?.push([a,c]);}}}
+ for(const y of Y){const col=X.filter(x=>nodes.has(key(x,y))).sort((a,b)=>a-b);for(let j=1;j<col.length;j++){const x1=col[j-1],x2=col[j];if(clear(x1,y,x2,y)){const a=key(x1,y),b=key(x2,y),c=Math.abs(x2-x1);adj.get(a)?.push([b,c]);adj.get(b)?.push([a,c]);}}}
+ // Dijkstra with a small bend penalty to prefer tidy, readable routes.
+ const dist=new Map([[start,0]]),prev=new Map(),queue=[start];
+ while(queue.length){queue.sort((a,b)=>dist.get(a)-dist.get(b));const u=queue.shift();if(u===end)break;for(const [v,c] of adj.get(u)||[]){const nd=dist.get(u)+c;if(nd<(dist.get(v)??Infinity)){dist.set(v,nd);prev.set(v,u);if(!queue.includes(v))queue.push(v);}}}
+ let pts=[];if(dist.has(end)){let k=end;while(k){pts.push(nodes.get(k));if(k===start)break;k=prev.get(k)}pts.reverse()}
+ if(pts.length<2)pts=[{x:A[0],y:A[1]},{x:A[0]+24,y:A[1]},{x:A[0]+24,y:B[1]},{x:B[0],y:B[1]}];
+ // Remove collinear intermediate points for a clean, minimal elbow path.
+ pts=pts.filter((p,i)=>i===0||i===pts.length-1||!((pts[i-1].x===p.x&&p.x===pts[i+1].x)||(pts[i-1].y===p.y&&p.y===pts[i+1].y)));
+ return {A,B,d:pts.map((p,i)=>(i?'L':'M')+p.x+' '+p.y).join(' ')};
+}
+function vrender(){const sg=(vp.sg||'+--').replace('|','');let h='';$('vs').setAttribute('viewBox',vviewBox());$('vs').style.width='100%';$('vs').style.height='100%';$('vviewport').style.backgroundSize=(18*vzoom)+'px '+(18*vzoom)+'px';$('vviewport').style.backgroundPosition=(-vview.x*vzoom)+'px '+(-vview.y*vzoom)+'px';const selected=$('vselection'),del=$('vdel');if(selected){selected.textContent=!vsel?'Aucun élément sélectionné':(typeof vsel==='string'&&vsel.startsWith('w')?'Câble sélectionné':('Bloc : '+vn(vsel)));}if(del)del.disabled=!vsel;
+ vw.forEach((w,j)=>{const {d,A,B}=route(w),mx=(A[0]+B[0])/2,dir=B[0]>=mx?1:-1,arrow=`M${B[0]} ${B[1]} L${B[0]-dir*9} ${B[1]-5} L${B[0]-dir*9} ${B[1]+5} Z`;h+=`<path class="wire-hit" data-w="${j}" d="${d}"/><path class="wire${vsel=='w'+j?' sel':''}" d="${d}" pointer-events="none"/><path d="${arrow}" fill="#526b63" pointer-events="none"/>`});
+ if(vpd&&vpd.d==='o'&&vpd.preview){const A=pos(vpd.i,'o',vpd.p),B=vpd.preview,mx=(A[0]+B[0])/2;h+=`<path class="wire-preview" d="M${A[0]} ${A[1]} H${mx} V${B[1]} H${B[0]}"/>`}
+ Object.keys(vb).forEach(i=>{const b=vb[i],[ni,no]=PT(i),H=bh(i),kind=vkind(i),sel=vsel==i,fill='#fffefa',stroke=sel?'#a4513f':'#58645e',label=vn(i);
+  h+=`<g data-b="${i}">`;
+  h+=`<rect class="block-body${sel?' selected':''}" x="${b.x}" y="${b.y}" width="${BW}" height="${H}" rx="1.5"/>`;
+  const cx=b.x+BW/2,cy=b.y+H/2;
+  if(kind==='sum'){
+   h+=`<text class="block-symbol" x="${cx}" y="${cy+7}" text-anchor="middle" font-size="25">Σ</text>`;
+  }else if(kind==='gain'){
+   const value=vcustomParams[i]?.value??(i==='G1'?'1/m':i==='Gc'?'c':i==='Gk'?'k':'1');
+   // Simulink-style Gain symbol: triangle points from the left input toward the right output.
+   h+=`<path d="M${cx-25} ${cy-22} L${cx-25} ${cy+22} L${cx+24} ${cy} Z" fill="#f0f5ef" stroke="#47765f" stroke-width="1.8"/>`;
+   h+=`<text class="block-symbol" x="${cx-8}" y="${cy+5}" text-anchor="middle" font-size="13">${String(value).replace(/</g,'&lt;')}</text>`;
+  }else if(kind==='integrator'){
+   h+=`<text class="block-symbol" x="${cx}" y="${cy+6}" text-anchor="middle" font-size="20">1/s</text>`;
+  }else if(kind==='source'){
+   if(/Sine/.test(label))h+=`<path d="M${b.x+28} ${cy} C${b.x+38} ${cy-19},${b.x+48} ${cy+19},${b.x+58} ${cy} S${b.x+78} ${cy-19},${b.x+88} ${cy}" stroke="#a66b3f" stroke-width="2" fill="none"/>`;
+   else h+=`<text class="block-symbol" x="${cx}" y="${cy+6}" text-anchor="middle">${/Constant/.test(label)?(vcustomParams[i]?.value??'0'):'u'}</text>`;
+  }else if(kind==='scope'){
+   h+=`<rect x="${b.x+36}" y="${cy-15}" width="58" height="30" fill="none" stroke="#526b63" stroke-width="1.5"/><path d="M${b.x+40} ${cy} l10 -8 9 15 9 -18 10 10 10 -4" fill="none" stroke="#526b63" stroke-width="1.5"/>`;
+  }else if(kind==='router'){
+   h+=`<path d="M${b.x+35} ${b.y+13} L${b.x+95} ${b.y+H-13} M${b.x+35} ${b.y+H-13} L${b.x+95} ${b.y+13}" stroke="#526b63" stroke-width="2" fill="none"/>`;
+  }else if(kind==='physical'){
+   h+=`<text class="block-symbol" x="${cx}" y="${cy+6}" text-anchor="middle" font-size="16">${/Resistor/.test(label)?'R':/Capacitor/.test(label)?'║':/Inductor/.test(label)?'∿':/Mass/.test(label)?'m':/Spring/.test(label)?'⌁':/Damper/.test(label)?'▥':'◇'}</text>`;
+  }else if(kind==='transfer'){
+   h+=`<text class="block-symbol" x="${cx}" y="${cy-5}" text-anchor="middle" font-size="13">N(s)</text><path d="M${cx-25} ${cy+1} H${cx+25}" stroke="#526b63" stroke-width="1.3"/><text class="block-symbol" x="${cx}" y="${cy+18}" text-anchor="middle" font-size="13">D(s)</text>`;
+  }else{
+   h+=`<text class="block-symbol" x="${cx}" y="${cy+6}" text-anchor="middle" font-size="15">f(u)</text>`;
+  }
+  h+=`<text class="block-label" x="${cx}" y="${b.y+H+15}" text-anchor="middle">${vlabel(i).replace(/&/g,'&amp;').replace(/</g,'&lt;')}</text>`;
+  [['i',ni],['o',no]].forEach(([d,k])=>{for(let p=0;p<k;p++){const q=pos(i,d,p),on=vpd&&vpd.i==i&&vpd.d==d&&vpd.p==p;
+   // Large invisible hit target makes small Simulink ports easy to select.
+   h+=`<circle class="pt-hit" cx="${q[0]}" cy="${q[1]}" r="11" data-p="${i}|${d}|${p}"/><circle class="pt${vpd&&vpd.d!==d?' valid-target':''}" cx="${q[0]}" cy="${q[1]}" r="5.5" pointer-events="none"/>`;
+   if(i==='S'&&d==='i')h+=`<text class="port-sign" x="${q[0]+12}" y="${q[1]+4}" pointer-events="none">${(sg[p]||'-')==='+'?'+':'−'}</text>`;
+  }});
+  h+='</g>'});
+ $('vs').innerHTML=h}
+function conn(i,d,p){if(!vwireMode){vmsg('Activez le mode câble pour relier les ports.');return}if(!vpd){vpd={i,d,p};vmsg('Port sélectionné : cliquez sur un port d’entrée compatible ou faites glisser le câble.');return vrender()}
+ const a=vpd;vpd=null;if(a.i==i&&a.d==d&&a.p==p)return vrender();
+ if(a.d===d){vmsg('Reliez une sortie à une entrée.');return vrender()}
+ const o=a.d==='o'?a:{i,d,p},n=a.d==='o'?{i,d,p}:a;
+ if(!gm()&&!vw.some(w=>w.a===o.i&&w.ap===o.p&&w.b===n.i&&w.bp===n.p))
+  vw.push({a:o.i,ad:'o',ap:o.p,b:n.i,bd:'i',bp:n.p});
+ else if(gm()){
+  if(vw.some(w=>w.b===n.i&&w.bp===n.p)){vmsg('Cette entrée possède déjà un câble.');return vrender()}
+  vw.push({a:o.i,ad:'o',ap:o.p,b:n.i,bd:'i',bp:n.p});
+ }
+ vmsg('Connexion créée.');vrender()}
+const vs=$('vs'),vxy=e=>{const r=vs.getBoundingClientRect();return[vview.x+(e.clientX-r.left)/vzoom,vview.y+(e.clientY-r.top)/vzoom]};
+// Recalculate the visible world bounds when the Montage tab becomes visible or the layout resizes.
+if(window.ResizeObserver){const vResizeObserver=new ResizeObserver(()=>{if(vs.clientWidth&&vs.clientHeight)vrender()});vResizeObserver.observe($('vviewport'));}
+function distSeg(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)));return {d:Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy),q:[a[0]+t*dx,a[1]+t*dy],t}}
+function nearestWire(q,limit=24){let best=null;vw.forEach((w,j)=>{const {A,B}=route(w),mx=(A[0]+B[0])/2,segments=[[A,[mx,A[1]]],[[mx,A[1]],[mx,B[1]]],[[mx,B[1]],B]];
+ segments.forEach((seg,k)=>{const z=distSeg(q,seg[0],seg[1]);if(!best||z.d<best.d)best={...z,j,w,segment:k}})});return best&&best.d<=limit?best:null}
+function insertOnWire(name,q,wireHit){
+ const w=vw[wireHit.j];if(!w)return false;
+ const kind=/Gain/.test(name)?'gain':/Integrator/.test(name)?'integrator':/Transfer Fcn/.test(name)?'transfer':'generic';
+ const newId='custom'+(Object.keys(vb).filter(k=>k.startsWith('custom')).length+1);
+ vcustom[newId]=name;vcustomParams[newId]={kind,value:kind==='gain'?'1':'',initial:0};
+ // Reserve physical room on both sides while keeping the inserted block centred exactly at the drop point.
+ const A=pos(w.a,'o',w.ap),B=pos(w.b,'i',w.bp),left=q[0]-BW/2,right=q[0]+BW/2,clearance=22;
+ const dl=Math.max(0,A[0]-(left-clearance)),dr=Math.max(0,(right+clearance)-B[0]);
+ const up=(id,dx,seen=new Set())=>{if(seen.has(id))return;seen.add(id);if(vb[id])vb[id].x+=dx;vw.filter(z=>z.b===id).forEach(z=>up(z.a,dx,seen))};
+ const down=(id,dx,seen=new Set())=>{if(seen.has(id))return;seen.add(id);if(vb[id])vb[id].x+=dx;vw.filter(z=>z.a===id).forEach(z=>down(z.b,dx,seen))};
+ if(dl)up(w.a,-dl);if(dr)down(w.b,dr);
+ vb[newId]={x:q[0]-BW/2,y:q[1]-bh(newId)/2};
+ const minX=Math.min(...Object.values(vb).map(b=>b.x));if(minX<vview.x)vview.x=minX-20;
+ vw.splice(wireHit.j,1,
+  {a:w.a,ad:'o',ap:w.ap,b:newId,bd:'i',bp:0},
+  {a:newId,ad:'o',ap:0,b:w.b,bd:'i',bp:w.bp});
+ vsel=newId;vpd=null;vpar();vrender();vmsg(`Bloc ${name} inséré au point de dépôt ; le câble d’origine est remplacé par deux connexions orientées.`);
+ return true
+}
+function dropLibraryBlock(name,q){
+ const hit=gm()?nearestWire(q,28):null;
+ if(hit){
+  const kind=/Gain/.test(name)?'gain':/Integrator/.test(name)?'integrator':/Transfer Fcn|Derivative/.test(name)?'transfer':'generic';
+  if(!/Gain|Integrator|Transfer Fcn|Derivative/.test(name)||kind==='generic'){vmsg('Ce bloc n’est pas un bloc de signal compatible avec une insertion en série.');return}
+  insertOnWire(name,hit.q,hit);return
+ }
+ const id='custom'+(Object.keys(vb).filter(k=>k.startsWith('custom')).length+1);
+ vcustom[id]=name;const kind=/Gain/.test(name)?'gain':/Integrator/.test(name)?'integrator':/Transfer Fcn/.test(name)?'transfer':'generic';
+ vcustomParams[id]={kind,value:kind==='gain'?'1':'',initial:0};vb[id]={x:q[0]-BW/2,y:q[1]-bh(id)/2};vsel=id;vpar();vrender();vmsg(`${name} ajouté à la position déposée.`);
+}
+document.addEventListener('pointermove',e=>{if(vlibDrag&&Math.hypot(e.clientX-vlibDrag.x,e.clientY-vlibDrag.y)>5)vlibDrag.moved=true});
+document.addEventListener('pointerup',e=>{if(!vlibDrag)return;const d=vlibDrag;vlibDrag=null;if(!d.moved)return;const r=vs.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;dropLibraryBlock(d.name,vxy(e))});
+vs.onpointerdown=e=>{const t=e.target,g=t.closest('[data-b]'),q=vxy(e);
+ if(t.dataset.p){const[i,d,p]=t.dataset.p.split('|');return conn(i,d,+p)}
+ if(t.dataset.w!=null){const w=vw[+t.dataset.w];vsel='w'+t.dataset.w;vpd=w?{i:w.a,d:'o',p:w.ap}:null;vmsg('Câble sélectionné : choisissez une entrée pour créer une branche, ou ajoutez un bloc depuis la bibliothèque.');return vrender()}
+ if(g){const i=g.dataset.b;vsel=i;vpd=null;vdr={i,ox:q[0]-vb[i].x,oy:q[1]-vb[i].y};vs.setPointerCapture(e.pointerId);return vrender()}
+ if(vpd){vpd.preview=q;vrender();return}
+ vsel=null;vpan={x:e.clientX,y:e.clientY,vx:vview.x,vy:vview.y};vs.setPointerCapture(e.pointerId);vrender()};
+vs.onpointermove=e=>{const q=vxy(e);if(vdr){vb[vdr.i].x=q[0]-vdr.ox;vb[vdr.i].y=q[1]-vdr.oy;vrender();return}
+ if(vpd){vpd.preview=q;vrender();return}
+ if(vpan){vview.x=vpan.vx-(e.clientX-vpan.x)/vzoom;vview.y=vpan.vy-(e.clientY-vpan.y)/vzoom;vrender()}};
+vs.onpointerup=e=>{
+ // A simple click must leave the first port armed for the next click.
+ // Only complete a drag when the pointer is released over a DIFFERENT port.
+ if(vpd&&e.target?.dataset?.p){
+  const[i,d,p]=e.target.dataset.p.split('|');
+  if(!(vpd.i===i&&vpd.d===d&&vpd.p===+p))conn(i,d,+p);
+ }
+ vdr=null;vpan=null;
+ if(vpd&&vpd.preview){vpd.preview=null;vrender()}
+};
+vs.addEventListener('dragover',e=>{e.preventDefault();vs.classList.add('drop-target')});
+vs.addEventListener('dragleave',()=>vs.classList.remove('drop-target'));
+vs.addEventListener('drop',e=>{e.preventDefault();vs.classList.remove('drop-target');const name=e.dataTransfer.getData('text/plain');if(name)dropLibraryBlock(name,vxy(e))});
+vs.addEventListener('wheel',e=>{e.preventDefault();const before=vxy(e),factor=e.deltaY<0?1.12:1/1.12;vzoom=Math.max(.25,Math.min(4,vzoom*factor));const r=vs.getBoundingClientRect();vview.x=before[0]-(e.clientX-r.left)/vzoom;vview.y=before[1]-(e.clientY-r.top)/vzoom;vrender()},{passive:false});
+function vdel(){if(!vsel){vmsg('Sélectionnez d’abord un bloc ou un câble à supprimer.');return}const target=vsel;vpd=null;if(typeof target==='string'&&target.startsWith('w')){const wi=Number(target.slice(1));if(Number.isInteger(wi)&&vw[wi])vw.splice(wi,1)}else{delete vb[target];vw=vw.filter(w=>w.a!==target&&w.b!==target);delete vcustom[target];delete vcustomParams[target];const b=document.querySelector(`#vlib [data-i="${target}"]`);if(b)b.style.opacity=1}vsel=null;$('vsc').style.display='none';vpar();vrender();vmsg('Élément supprimé. Les connexions qui lui étaient attachées ont également été retirées.')}
+$('vdel').onclick=vdel;$('vwire').onclick=()=>{vwireMode=!vwireMode;$('vwire').classList.toggle('active',vwireMode);vpd=null;vmsg(vwireMode?'Mode câble activé : sortie puis entrée.':'Mode câble désactivé.');vrender()};$('vzoomin').onclick=()=>{vzoom=Math.min(4,vzoom*1.2);vrender()};$('vzoomout').onclick=()=>{vzoom=Math.max(.25,vzoom/1.2);vrender()};$('vzoomreset').onclick=()=>{vzoom=1;vview={x:0,y:0};vrender()};$('vfit').onclick=()=>{const r=$('vviewport').getBoundingClientRect(),vwpx=Math.max(320,r.width-64),vhpx=Math.max(260,r.height-64);vzoom=1;vview={x:0,y:0};if(Object.keys(vb).length){const xs=Object.values(vb).map(b=>b.x),ys=Object.values(vb).map(b=>b.y);vview={x:Math.min(...xs)-35,y:Math.min(...ys)-35};const ww=Math.max(...Object.values(vb).map(b=>b.x+BW))-vview.x+40,hh=Math.max(...Object.keys(vb).map(i=>vb[i].y+bh(i)))-vview.y+55;vzoom=Math.max(.25,Math.min(1,Math.min(vwpx/ww,vhpx/hh)));}vrender()};addEventListener('keydown',e=>{if((e.key=='Delete'||e.key=='Backspace')&&!/INPUT|SELECT/.test(document.activeElement.tagName)&&$('vs').offsetParent){e.preventDefault();vdel()}});
+function blockPath(q){
+ if(/Constant/.test(q))return 'Simulink → Sources → Constant';
+ if(/Sine Wave/.test(q))return 'Simulink → Sources → Sine Wave';
+ if(/^Sum$/.test(q))return 'Simulink → Math Operations → Sum';
+ if(/^Gain/.test(q))return 'Simulink → Math Operations → Gain';
+ if(/^Integrator/.test(q))return 'Simulink → Continuous → Integrator';
+ if(/^Scope$/.test(q))return 'Simulink → Sinks → Scope';
+ if(/Inductor/.test(q))return 'Simscape → Foundation Library → Electrical → Electrical Elements → Inductor';
+ if(/Resistor/.test(q))return 'Simscape → Foundation Library → Electrical → Electrical Elements → Resistor';
+ if(/Capacitor/.test(q))return 'Simscape → Foundation Library → Electrical → Electrical Elements → Capacitor';
+ if(/Voltage Source/.test(q))return 'Simscape → Foundation Library → Electrical → Electrical Sources → Voltage Source';
+ if(/Electrical Reference/.test(q))return 'Simscape → Foundation Library → Electrical → Electrical Elements → Electrical Reference';
+ if(/Voltage Sensor/.test(q))return 'Simscape → Foundation Library → Electrical → Electrical Sensors → Voltage Sensor';
+ if(/Current Sensor/.test(q))return 'Simscape → Foundation Library → Electrical → Electrical Sensors → Current Sensor';
+ if(/PS-Simulink/.test(q))return 'Simscape → Utilities → PS-Simulink Converter';
+ if(/Simulink-PS/.test(q))return 'Simscape → Utilities → Simulink-PS Converter';
+ if(/Solver Configuration/.test(q))return 'Simscape → Utilities → Solver Configuration';
+ if(/^Mass$/.test(q))return 'Simscape → Foundation Library → Mechanical → Translational Elements → Mass';
+ if(/Translational Spring/.test(q))return 'Simscape → Foundation Library → Mechanical → Translational Elements → Translational Spring';
+ if(/Translational Damper/.test(q))return 'Simscape → Foundation Library → Mechanical → Translational Elements → Translational Damper';
+ if(/Mechanical Translational Reference/.test(q))return 'Simscape → Foundation Library → Mechanical → Mechanical References → Mechanical Translational Reference';
+ if(/Ideal Force Source/.test(q))return 'Simscape → Foundation Library → Mechanical → Mechanical Sources → Ideal Force Source';
+ if(/Motion Sensor/.test(q))return 'Simscape → Foundation Library → Mechanical → Translational Sensors → Ideal Translational Motion Sensor';
+ if(/Derivative|Transfer Fcn|Display|Step/.test(q))return 'Bloc supplémentaire — non requis pour ce montage';
+ return 'Bibliothèque Simulink / Simscape';
+}
+function vlib(){const M=VM[vcur],all=M.b.map(b=>[b[0],b[1]]).concat(M.x.map((q,i)=>['x'+i,q])).sort((a,b)=>a[1].localeCompare(b[1]));
+ $('vlib').innerHTML='<p class="lib-caption">Cliquez sur le nom exact du bloc pour l’ajouter. Le chemin de la bibliothèque MATLAB est indiqué sous chaque nom.</p>'+all.map(([i,q])=>`<button class="p" draggable="true" data-i="${i}" title="${blockPath(q)}" style="border-left:4px solid ${kc(q)}"><strong>${q}</strong><small>${blockPath(q)}</small></button>`).join('');
+ $('vlib').querySelectorAll('button').forEach(b=>{
+  b.addEventListener('pointerdown',e=>{if(e.button!==0)return;vlibDrag={name:b.querySelector('strong').textContent,x:e.clientX,y:e.clientY,moved:false}});
+  b.setAttribute('draggable','true');
+  b.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',b.querySelector('strong').textContent);e.dataTransfer.effectAllowed='copy'});
+  b.onclick=()=>{
+   const i=b.dataset.i,name=bn(M,i);if(vb[i])return;
+   if(gm()&&typeof vsel==='string'&&vsel.startsWith('w')){
+    const wi=Number(vsel.slice(1)),w=vw[wi],compatible=/Gain|Integrator|Transfer Fcn|Derivative/.test(name);
+    if(!w||!compatible){vmsg('Ce bloc ne peut pas être inséré en série. Faites glisser un bloc compatible directement sur le câble.');return}
+    const A=pos(w.a,'o',w.ap),B=pos(w.b,'i',w.bp),mid=[(A[0]+B[0])/2,(A[1]+B[1])/2];
+    insertOnWire(name,mid,{j:wi,q:mid});return;
+   }
+   vb[i]={x:30+(Object.keys(vb).length%3)*280,y:40+Math.floor(Object.keys(vb).length/3)*125};vsel=i;
+   if(i==='S'&&!vp.sg)vp.sg='+--';
+   b.style.opacity=.45;vpar();vrender();
+  }
+ });
+}
+function vpar(){const M=VM[vcur];let fields=M.b.filter(b=>vb[b[0]]).flatMap(b=>b[2].map(p=>({k:p[0],label:b[1]+' : '+p[1],def:p[2]})));
+ Object.keys(vcustom).filter(i=>vb[i]).forEach(i=>{const k=vcustomParams[i]?.kind;if(k==='gain')fields.push({k:'cv_'+i,label:vcustom[i]+' · Gain',def:vcustomParams[i].value||'1'});if(k==='integrator')fields.push({k:'ci_'+i,label:vcustom[i]+' · Initial condition',def:0});});
+ $('vpar').innerHTML=fields.map(f=>`<div><label>${f.label}</label><input data-k="${f.k}" value="${vp[f.k]??f.def??''}"></div>`).join('');
+ $('vpar').querySelectorAll('input').forEach(i=>i.oninput=()=>{vp[i.dataset.k]=i.value;if(i.dataset.k==='sg')vrender();if(i.dataset.k.startsWith('cv_')){const id=i.dataset.k.slice(3);vcustomParams[id].value=i.value;vrender()}})}
+
+function vreset(){const tp2=vcur==='sl2'||vcur==='sr2',forced=vcur==='slf';vb={};vw=[];vp={sg:'+--',F0:tp2?15:forced?5:0,w:tp2?31.62:8,g1:tp2?.4:1,gc:tp2?6.325:forced?4:0,gk:tp2?2500:100,ic1:0,ic2:tp2||forced?0:.02};vcustom={};vcustomParams={};vsel=vpd=null;vzoom=1;vview={x:0,y:0};$('vsc').style.display='none';$('vd').textContent=VM[vcur].d;vmsg('Nouveau montage : ajoutez les blocs, connectez-les puis lancez la validation.');vlib();vpar();vrender()}
+$('vm').innerHTML=Object.keys(VM).map(k=>`<option value="${k}">${VM[k].t}</option>`).join('');$('vm').onchange=()=>{vcur=$('vm').value;vreset()};
+function vsim(M,T){const ids=Object.keys(vb),tp=i=>({F:'s',S:'u',Sc:'c',I1:'i',I2:'i'})[i]||(vkind(i)==='integrator'?'i':vkind(i)==='source'?'s':'g'),src=(i,p)=>(vw.find(w=>w.b==i&&w.bp==p)||{}).a,gv=k=>pv(vp[k]);
+ for(const i of ids){const np=i=='S'?PT(i)[0]:i=='F'?0:PT(i)[0];for(let p=0;p<np;p++)if(src(i,p)==null)return`Entrée non connectée : ${vn(i)}${np>1?' (port '+(p+1)+')':''}`}
+ const sg=(vp.sg||'').replace('|','').split('').map(c=>c=='+'?1:-1),gn={G1:gv('g1'),Gc:gv('gc'),Gk:gv('gk')},ints=ids.filter(i=>tp(i)=='i'),ix={},stk=[];ints.forEach((i,j)=>ix[i]=j);let loop=0;
+ const o=(i,t,X)=>{const y=tp(i);if(y=='i')return X[ix[i]];if(y=='s')return gv('F0')*Math.cos(gv('w')*t);if(stk.includes(i)){loop=1;return 0}stk.push(i);const r=y=='g'?(gn[i]??pv(vp['cv_'+i]??1))*o(src(i,0),t,X):Array.from({length:PT(i)[0]},(_,p)=>p).reduce((a,p)=>a+(sg[p]||-1)*o(src(i,p),t,X),0);stk.pop();return r};
+ const dt=.001,N=Math.round(T/dt),y=new Float64Array(N+1),f=(t,X)=>ints.map(i=>o(src(i,0),t,X));let X=ints.map(i=>i==='I1'?gv('ic1'):i==='I2'?gv('ic2'):pv(vp['ci_'+i]??0));
+ for(let k=0;k<=N;k++){const t=k*dt;y[k]=o(src('Sc',0),t,X);if(loop)return'Boucle algébrique : un signal revient au sommateur sans passer par un intégrateur.';
+  const k1=f(t,X),k2=f(t+dt/2,X.map((v,j)=>v+dt/2*k1[j])),k3=f(t+dt/2,X.map((v,j)=>v+dt/2*k2[j])),k4=f(t+dt,X.map((v,j)=>v+dt*k3[j]));X=X.map((v,j)=>v+dt/6*(k1[j]+2*k2[j]+2*k3[j]+k4[j]))}
+ return y}
+$('vchk').onclick=()=>{const M=VM[vcur],ms=[],ids=M.b.map(b=>b[0]);
+ const miss=ids.filter(i=>!vb[i]);if(miss.length)ms.push('Blocs manquants : '+miss.map(vn).join(', '));
+ const ex=Object.keys(vb).filter(i=>i[0]=='x');if(ex.length)ms.push('Blocs inutiles ici : '+ex.map(vn).join(', '));
+ M.b.forEach(([i,q,ps])=>vb[i]&&ps.forEach(([k,l,e])=>{const s=(vp[k]??'').toString(),v=e=='sig'?NaN:pv(s);let ok;if(e=='sig'){const t=s.replace('|','');ok=/^[+-]{3}$/.test(t)&&t.split('+').length==2}else if(e=='any')ok=isFinite(v);else ok=isFinite(v)&&Math.abs(v-e)<=Math.max(1e-9,.01*Math.abs(e));if(!ok)ms.push(`${q} · ${l} : ${e=='any'?'entrez un nombre':e=='sig'?'une seule + et deux − (ex. +--)':'attendu ≈ '+e}`)}));
+ if(!ms.length){if(gm()){const y=vsim(M,M.T);if(typeof y=='string')ms.push(y);else{const g=k=>pv(vp[k]),m=1/g('g1'),c=g('gc'),k=g('gk'),F=t=>g('F0')*Math.cos(g('w')*t),r=sim(m,c,k,F,g('ic2'),g('ic1'),.001,y.length-1),cand=[r.x,r.v,Array.from(r.x,(q,i)=>(F(i*.001)-c*r.v[i]-k*q)/m)];
+  if(!cand.some(a=>{const sc=Math.max(...a.map(Math.abs));return a.every((q,i)=>Math.abs(q-y[i])<=2e-3*sc)}))ms.push('Toutes les entrées sont connectées, mais votre schéma ne résout pas m·x\'\'+c·x\'+k·x=F. Vérifiez les signes du Sum (F en +, les retours c et k en −) et ce qui entre dans chaque gain.')}}
+  else{const want=M.l.map(l=>lkey(l[0],l[1]));
+ const reachable=(a,b,seen=new Set())=>{if(seen.has(a))return false;seen.add(a);for(const w of vw.filter(w=>w.a===a)){if(w.b===b)return true;if(vcustom[w.b]&&PT(w.b)[0]===1&&PT(w.b)[1]===1&&reachable(w.b,b,seen))return true}return false};
+ vw.forEach(w=>{if(!want.includes(lkey(w.a,w.b))&&!vcustom[w.a]&&!vcustom[w.b])ms.push(`Liaison incorrecte : ${vn(w.a)} ↔ ${vn(w.b)}`)});
+ const ml=M.l.filter(l=>!reachable(l[0],l[1]));if(ml.length)ms.push(`${ml.length} liaison(s) manquante(s), par exemple entre « ${vn(ml[0][0])} » et « ${vn(ml[0][1])} »`)}}
+ if(ms.length){vmsg('<b>À corriger :</b><ul>'+ms.map(x=>`<li>${x}</li>`).join('')+'</ul>');$('vsc').style.display='none';return}
+ const el=M.ty=='e';vmsg('<b>Montage correct ✓</b> '+(gm()?'Votre schéma câblé a été simulé et son comportement correspond à l’équation.':'Tous les blocs et liaisons sont conformes au TP.')+' Voir le Scope ci-dessous.');
+ $('vv').innerHTML=(el?[['x','u_C(t) (V)'],['v','i(t) (A)'],['q','q(t) (C)'],['e','Énergie'],['p','Portrait (q, i)']]:[['x','x(t) (m)'],['v',"x'(t) (m/s)"],['a',"x''(t) (m/s²)"],['e','Énergie'],['p','Portrait de phase']]).map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');$('vT').value=M.T;$('vsc').style.display='block';vrr()};
+function vrr(){const s=[cur,vl];cur=vcur;vl=vp;BI={T:'vT',v:'vv',cv:'cv8',r:'vr'};try{brun()}finally{cur=s[0];vl=s[1];BI={T:'bT',v:'bv',cv:'cv5',r:'br'}}}
+$('vrun').onclick=vrr;$('vv').onchange=vrr;
+vreset();
+window.vgoto=k=>{document.querySelector('[data-page=mont]').click();vcur=k;$('vm').value=k;vreset()};
+})();
+</script></body></html>
